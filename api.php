@@ -291,8 +291,17 @@ function classifyQueryAgainstDatabase(string $rawText, array $corpus, ?string $a
         return ['type' => 'help'];
     }
 
-    // 4. Skor kecocokan terhadap 20 naskah & kode panggil 3 institusi di database (4A)
-    $stopWords = ['apa', 'isi', 'dan', 'yang', 'bisa', 'dari', 'untuk', 'dalam', 'pada', 'mana', 'dimana', 'siapa', 'kapan', 'gimana', 'bagaimana', 'tolong', 'carikan', 'tampilkan', 'naskah', 'tentang', 'koleksi', 'bisakah', 'saya', 'aku', 'kamu', 'membaca', 'membacanya', 'secara', 'online', 'daring', 'cara', 'di', 'ke', 'ini', 'itu', 'tersebut'];
+    // 4. Cek panduan akses digital Khastara atau alih aksara Sastra.org
+    if (preg_match('/(cara membaca naskah digital|baca naskah digital|cara buka khastara|akses digital di khastara|cara akses khastara|cara mencari di khastara|alih aksara jawa ke latin|cara baca di sastra)/iu', $q)) {
+        $isSastra = (bool) preg_match('/(sastra\.org|alih aksara|transliterasi|latin)/iu', $q);
+        return [
+            'type' => 'guide',
+            'guideKind' => $isSastra ? 'sastra' : 'khastara',
+        ];
+    }
+
+    // 5. Skor kecocokan terhadap 20 naskah & kode panggil 3 institusi di database (4A)
+    $stopWords = ['apa', 'isi', 'dan', 'yang', 'bisa', 'dari', 'untuk', 'dalam', 'pada', 'mana', 'dimana', 'siapa', 'kapan', 'gimana', 'bagaimana', 'tolong', 'carikan', 'tampilkan', 'naskah', 'tentang', 'koleksi', 'bisakah', 'saya', 'aku', 'kamu', 'membaca', 'membacanya', 'secara', 'online', 'daring', 'cara', 'di', 'ke', 'ini', 'itu', 'tersebut', 'digital', 'khastara', 'perpusnas', 'sonobudoyo', 'sastra', 'museum', 'perpustakaan', 'jawa', 'kuno', 'nusantara'];
     $tokens = array_filter(explode(' ', $q), static fn ($w) => mb_strlen($w, 'UTF-8') >= 3 && !in_array($w, $stopWords, true));
 
     $best = null;
@@ -309,7 +318,7 @@ function classifyQueryAgainstDatabase(string $rawText, array $corpus, ?string $a
         }
         foreach ($m['keywords'] as $kw) {
             $kwLow = normalizeTyposPhp($kw);
-            if ($kwLow !== '' && str_contains($q, $kwLow)) {
+            if ($kwLow !== '' && mb_strlen($kwLow, 'UTF-8') >= 4 && !in_array($kwLow, $stopWords, true) && str_contains($q, $kwLow)) {
                 $score += 8;
             }
         }
@@ -330,8 +339,8 @@ function classifyQueryAgainstDatabase(string $rawText, array $corpus, ?string $a
         }
     }
 
-    // 5. Cek apakah ini pertanyaan lanjutan (follow-up) tentang naskah yang sedang dibahas (`activeManuscriptId`)
-    if ($activeManuscriptId && $bestScore < 7
+    // 6. Cek apakah ini pertanyaan lanjutan (follow-up) tentang naskah yang sedang dibahas (`activeManuscriptId`)
+    if ($activeManuscriptId && $bestScore < 10
         && preg_match('/(membacanya|bacanya|naskahnya|isinya|pengarangnya|penulisnya|kodenya|aksaranya|bahasanya|jilidnya|pupuhnya|aslinya|fisiknya|itu|tersebut|di atas|tadi|online|daring|dimana|di mana|siapa|kapan|tahun berapa|berapa jilid|boleh dipinjam|bisa dibaca)/iu', $q)) {
         foreach ($corpus['manuscripts'] as $m) {
             if ($m['id'] === $activeManuscriptId) {
@@ -342,15 +351,6 @@ function classifyQueryAgainstDatabase(string $rawText, array $corpus, ?string $a
                 ];
             }
         }
-    }
-
-    // 6. Cek panduan akses digital Khastara atau alih aksara Sastra.org
-    if ($bestScore < 8 && preg_match('/(cara membaca naskah digital|baca naskah digital|cara buka khastara|akses digital di khastara|cara akses khastara|cara mencari di khastara|alih aksara jawa ke latin|cara baca di sastra)/iu', $q)) {
-        $isSastra = (bool) preg_match('/(sastra\.org|alih aksara|transliterasi|latin)/iu', $q);
-        return [
-            'type' => 'guide',
-            'guideKind' => $isSastra ? 'sastra' : 'khastara',
-        ];
     }
 
     // 7. Cek kueri Jadwal & Syarat Ruang Baca (4B)

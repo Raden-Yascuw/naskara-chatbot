@@ -223,12 +223,24 @@ function classifyQuery(rawText, corpus, activeManuscriptId = null) {
     return { type: "help" };
   }
 
-  // 4. Cek apakah ada judul/kata kunci spesifik naskah di dalam pertanyaan saat ini
+  // 4. Cek pertanyaan panduan umum "Bagaimana cara membaca naskah digital di Khastara?" atau "Alih aksara di Sastra.org"
+  if (
+    /(cara membaca naskah digital|baca naskah digital|cara buka khastara|akses digital di khastara|cara akses khastara|cara mencari di khastara|alih aksara jawa ke latin|cara baca di sastra)/i.test(q)
+  ) {
+    const isSastra = /(sastra\.org|alih aksara|transliterasi|latin)/i.test(q);
+    return {
+      type: "guide",
+      guideKind: isSastra ? "sastra" : "khastara"
+    };
+  }
+
+  // 5. Cek apakah ada judul/kata kunci spesifik naskah di dalam pertanyaan saat ini
   const stopWords = [
     "apa", "isi", "dan", "yang", "bisa", "dari", "untuk", "dalam", "pada", "mana", "dimana",
     "siapa", "kapan", "gimana", "bagaimana", "tolong", "carikan", "tampilkan", "naskah",
     "tentang", "koleksi", "bisakah", "saya", "aku", "kamu", "membaca", "membacanya",
-    "secara", "online", "daring", "cara", "di", "ke", "ini", "itu", "tersebut"
+    "secara", "online", "daring", "cara", "di", "ke", "ini", "itu", "tersebut",
+    "digital", "khastara", "perpusnas", "sonobudoyo", "sastra", "museum", "perpustakaan", "jawa", "kuno", "nusantara"
   ];
   const tokens = q.split(" ").filter((w) => w.length >= 3 && !stopWords.includes(w));
 
@@ -244,7 +256,7 @@ function classifyQuery(rawText, corpus, activeManuscriptId = null) {
     if (q.includes(titleLow)) score += 20;
     for (const kw of m.keywords) {
       const kwNorm = normalizeTypos(kw);
-      if (kwNorm && q.includes(kwNorm)) score += 8;
+      if (kwNorm && kwNorm.length >= 4 && !stopWords.includes(kwNorm) && q.includes(kwNorm)) score += 8;
     }
     for (const src of m.sources) {
       if (src.code && q.includes(src.code.toLowerCase())) score += 12;
@@ -261,10 +273,10 @@ function classifyQuery(rawText, corpus, activeManuscriptId = null) {
     }
   }
 
-  // 5. Jika tidak menyebut judul baru, cek apakah ini PERTANYAAN LANJUTAN (follow-up) tentang naskah yang sedang dibahas (`activeManuscriptId`)!
+  // 6. Jika tidak menyebut judul baru, cek apakah ini PERTANYAAN LANJUTAN (follow-up) tentang naskah yang sedang dibahas (`activeManuscriptId`)!
   const isFollowUpAboutActive =
     activeManuscriptId &&
-    bestScore < 7 &&
+    bestScore < 10 &&
     /(membacanya|bacanya|naskahnya|isinya|pengarangnya|penulisnya|kodenya|aksaranya|bahasanya|jilidnya|pupuhnya|aslinya|fisiknya|itu|tersebut|di atas|tadi|online|daring|dimana|di mana|siapa|kapan|tahun berapa|berapa jilid|boleh dipinjam|bisa dibaca)/i.test(q);
 
   if (isFollowUpAboutActive) {
@@ -272,18 +284,6 @@ function classifyQuery(rawText, corpus, activeManuscriptId = null) {
     if (activeMs) {
       return { type: "info", manuscriptId: activeMs.id, isFollowUp: true };
     }
-  }
-
-  // 6. Cek pertanyaan panduan umum "Bagaimana cara membaca naskah digital di Khastara?" atau "Alih aksara di Sastra.org" (TANPA menyebut judul naskah spesifik)
-  if (
-    bestScore < 8 &&
-    /(cara membaca naskah digital|baca naskah digital|cara buka khastara|akses digital di khastara|cara akses khastara|cara mencari di khastara|alih aksara jawa ke latin|cara baca di sastra)/i.test(q)
-  ) {
-    const isSastra = /(sastra\.org|alih aksara|transliterasi|latin)/i.test(q);
-    return {
-      type: "guide",
-      guideKind: isSastra ? "sastra" : "khastara"
-    };
   }
 
   // 7. Cek kueri Jadwal & Syarat Ruang Baca (4B)
