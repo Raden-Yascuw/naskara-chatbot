@@ -112,7 +112,7 @@ function buildTailoredManuscriptAnswer(m, rawQuery, lang = "id", extraMatches = 
   }
 
   // Jika menanyakan cara/tempat membaca online / digital / link
-  if (/(online|daring|digital|internet|link|tautan|website|web|baca dimana|di mana.*baca|membacanya|akses)/i.test(q)) {
+  if (/(online|daring|digital|internet|link|tautan|website|web)/i.test(q) || (/(baca dimana|di mana.*baca|dimana.*baca|membacanya)/i.test(q) && !/lokasi/i.test(q))) {
     if (isEn) {
       return `You can read ${m.title} online through two official digital repositories in our database: (1) Digital manuscript scan on Khastara Perpusnas RI (call number ${kh ? kh.code : "-"} at khastara.perpusnas.go.id), and (2) Latin transliteration text on Sastra.org (record ${so ? so.code : "-"} at sastra.org). Meanwhile, the physical manuscript at Museum Sonobudoyo (${sb ? sb.code : "-"}) is for on-site reading room consultation only.`;
     }
@@ -124,9 +124,12 @@ function buildTailoredManuscriptAnswer(m, rawQuery, lang = "id", extraMatches = 
     return `Naskah fisik asli ${m.title} di Museum Sonobudoyo (${sb ? sb.code : "-"}) maupun Perpusnas RI (${kh ? kh.code : "-"}) bersifat langka dan rapuh sehingga TIDAK dapat dipinjam pulang dan tidak boleh difoto menggunakan lampu kilat (flash). Namun, Anda dapat membaca salinan pindaian digitalnya kapan saja secara gratis melalui portal Khastara (${kh ? kh.code : "-"}) serta teks alih aksara Latinnya di Sastra.org (${so ? so.code : "-"}).`;
   }
 
-  // Jika menanyakan lokasi fisik / disimpan di mana
-  if (/(simpan|tersimpan|lokasi fisik|aslinya dimana|di mana naskah|koleksi mana)/i.test(q) && !/apa isi/i.test(q)) {
-    return `Naskah ${m.title} tercatat di tiga institusi rujukan kami: naskah dan pindaian koleksi nasionalnya disimpan di Perpustakaan Nasional RI / Khastara (kode ${kh ? kh.code : "-"}, layanan fisik di Lantai 9 Jl. Medan Merdeka Selatan, Jakarta), naskah fisik/mikrofilm keratonnya tersimpan di Museum Sonobudoyo Yogyakarta (kode ${sb ? sb.code : "-"}, baca di tempat), serta korpus teks alih aksara Latinnya diarsipkan secara daring oleh Yayasan Sastra Lestari / Sastra.org (kode ${so ? so.code : "-"}).`;
+  // Jika menanyakan lokasi fisik / keberadaan / disimpan di mana ("serat cabolek ini ada dimana?", "lokasi serat cabolek ini ada dimana?")
+  if (/(dimana|di mana|ada di|lokasi|tempat|letak|simpan|tersimpan|aslinya|koleksi mana|institusi mana|museum mana|perpustakaan mana|berada)/i.test(q) && !/apa isi/i.test(q)) {
+    if (isEn) {
+      return `${m.title} is held and accessible across 3 official institutions in our database:\n1. National Library of Indonesia (Perpusnas RI, 9th Floor, Jl. Medan Merdeka Selatan No. 11, Central Jakarta) & Khastara Digital Portal — Call number ${kh ? kh.code : "-"} (${kh ? kh.noteEn || kh.note : ""}).\n2. Museum Sonobudoyo Yogyakarta (Unit II Ndalem Condrokiranan, Jl. Wijilan No. 27D, Yogyakarta) — Call number ${sb ? sb.code : "-"} (${sb ? sb.noteEn || sb.note : ""}, on-site reading only).\n3. Sastra.org Digital Portal (Yayasan Sastra Lestari) — Record ${so ? so.code : "-"} (${so ? so.noteEn || so.note : ""}, online Latin transliteration).`;
+    }
+    return `Naskah ${m.title} tersimpan dan dapat diakses di 3 lokasi/institusi resmi dalam database kami:\n1. Perpustakaan Nasional RI (Jakarta) & Portal Khastara — Kode panggil ${kh ? kh.code : "-"} (${kh ? kh.note : ""}). Fisiknya berada di Ruang Baca Naskah Kuno Lt. 9, Jl. Medan Merdeka Selatan No. 11, Jakarta Pusat, dan pindaian digitalnya bisa dibaca daring via tombol "Buka Khastara".\n2. Museum Sonobudoyo Yogyakarta — Kode panggil ${sb ? sb.code : "-"} (${sb ? sb.note : ""}). Fisiknya berada di Perpustakaan Naskah Unit II Ndalem Condrokiranan, Jl. Wijilan No. 27D, Yogyakarta (layanan baca di tempat).\n3. Portal Digital Sastra.org (Yayasan Sastra Lestari) — Kode katalog ${so ? so.code : "-"} (${so ? so.note : ""}), menyediakan teks alih aksara Latin secara daring via tombol "Baca Teks".`;
   }
 
   // Jika menanyakan pengarang / penulis / pencipta / tahun / era
@@ -196,7 +199,7 @@ async function generateAiRagAnswer(rawQuery, matchedType, targetObj, corpus, his
     const srcLines = (targetObj.sources || [])
       .map((s) => `- ${s.key.toUpperCase()}: Kode="${s.code}", Akses="${s.note}", URL=${s.url}`)
       .join("\n");
-    dbContext = `DATA NASKAH DARI DATABASE:\nJudul: ${targetObj.title} ${targetObj.alias || ""}\nPengarang/Pemrakarsa: ${targetObj.author || "-"}\nEra/Tahun: ${targetObj.era || "-"}\nAtribut: ${(targetObj.attributes || []).join(", ")}\nRingkasan Isi: ${targetObj.summary}\n${targetObj.volumeSummary ? "Ringkasan Jilid/Pupuh: " + targetObj.volumeSummary + "\n" : ""}Ketersediaan di 3 Institusi:\n${srcLines}`;
+    dbContext = `DATA NASKAH DARI DATABASE:\nJudul: ${targetObj.title} ${targetObj.alias || ""}\nPengarang/Pemrakarsa: ${targetObj.author || "-"}\nEra/Tahun: ${targetObj.era || "-"}\nAtribut: ${(targetObj.attributes || []).join(", ")}\nRingkasan Isi: ${targetObj.summary}\n${targetObj.volumeSummary ? "Ringkasan Jilid/Pupuh: " + targetObj.volumeSummary + "\n" : ""}Lokasi & Ketersediaan di 3 Institusi:\n${srcLines}\nAlamat Fisik Institusi:\n- Perpusnas RI (Khastara): Ruang Baca Naskah Kuno Lt. 9, Jl. Medan Merdeka Selatan No. 11, Jakarta Pusat (pindaian digital daring di khastara.perpusnas.go.id)\n- Museum Sonobudoyo Yogyakarta: Perpustakaan Naskah Unit II Ndalem Condrokiranan, Jl. Wijilan No. 27D, Yogyakarta (hanya baca di tempat)\n- Sastra.org: Portal daring Yayasan Sastra Lestari di sastra.org (teks alih aksara Jawa/Pegon ke Latin)`;
   } else if (matchedType === "schedule" && targetObj) {
     dbContext = `DATA JADWAL & SYARAT RUANG BACA (${targetObj.unitName}):\nAlamat: ${targetObj.address}\nStatus: ${targetObj.statusText}\nJam Layanan: ${(targetObj.hours || []).map((h) => h.day + ": " + h.time).join("; ")}\nSyarat: ${(targetObj.rules || []).join(" ")}`;
   } else if (matchedType === "guide") {

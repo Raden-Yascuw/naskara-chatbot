@@ -291,11 +291,21 @@ function buildTailoredAnswerPhp(array $m, string $rawQuery, string $lang = 'id')
         if ($s['key'] === 'sastra') $so = $s;
     }
 
-    if (preg_match('/(online|daring|digital|internet|link|tautan|website|web|baca dimana|di mana.*baca|membacanya|akses)/iu', $q)) {
+    if (preg_match('/(online|daring|digital|internet|link|tautan|website|web)/iu', $q) || (preg_match('/(baca dimana|di mana.*baca|dimana.*baca|membacanya)/iu', $q) && !preg_match('/lokasi/iu', $q))) {
         $khCode = $kh['code'] ?? '-';
         $soCode = $so['code'] ?? '-';
         $sbCode = $sb['code'] ?? '-';
         return "Anda dapat membaca {$m['title']} secara online (daring) melalui dua sumber digital resmi di database kami:\n1. Pindaian Naskah Asli (Flipbook Digital): tersedia di portal Khastara Perpusnas RI dengan kode panggil {$khCode} (klik tombol \"Buka Khastara\" pada tabel di bawah).\n2. Teks Alih Aksara Latin: dapat dibaca langsung per pupuh/bait di portal Sastra.org dengan kode {$soCode} (klik tombol \"Baca Teks\").\nSedangkan naskah fisiknya di Museum Sonobudoyo ({$sbCode}) hanya dilayankan untuk baca di tempat.";
+    }
+
+    if (preg_match('/(dimana|di mana|ada di|lokasi|tempat|letak|simpan|tersimpan|aslinya|koleksi mana|institusi mana|museum mana|perpustakaan mana|berada)/iu', $q) && !preg_match('/apa isi/iu', $q)) {
+        $khCode = $kh['code'] ?? '-';
+        $khNote = $kh['note'] ?? '';
+        $sbCode = $sb['code'] ?? '-';
+        $sbNote = $sb['note'] ?? '';
+        $soCode = $so['code'] ?? '-';
+        $soNote = $so['note'] ?? '';
+        return "Naskah {$m['title']} tersimpan dan dapat diakses di 3 lokasi/institusi resmi dalam database kami:\n1. Perpustakaan Nasional RI (Jakarta) & Portal Khastara — Kode panggil {$khCode} ({$khNote}). Fisiknya berada di Ruang Baca Naskah Kuno Lt. 9, Jl. Medan Merdeka Selatan No. 11, Jakarta Pusat, dan pindaian digitalnya bisa dibaca daring via tombol \"Buka Khastara\".\n2. Museum Sonobudoyo Yogyakarta — Kode panggil {$sbCode} ({$sbNote}). Fisiknya berada di Perpustakaan Naskah Unit II Ndalem Condrokiranan, Jl. Wijilan No. 27D, Yogyakarta (layanan baca di tempat).\n3. Portal Digital Sastra.org (Yayasan Sastra Lestari) — Kode katalog {$soCode} ({$soNote}), menyediakan teks alih aksara Latin secara daring via tombol \"Baca Teks\".";
     }
 
     if (preg_match('/(siapa pengarang|siapa penulis|ditulis oleh|karya siapa|pencipta|kapan ditulis|tahun berapa|abad berapa|era kapan)/iu', $q)) {

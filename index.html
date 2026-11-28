@@ -5053,11 +5053,20 @@ function buildTailoredAnswerLocal(m, rawQuery) {
   const sb = (m.sources || []).find(s => s.key === "sonobudoyo");
   const so = (m.sources || []).find(s => s.key === "sastra");
 
-  if (/(online|daring|digital|internet|link|tautan|website|web|baca dimana|di mana.*baca|membacanya|akses)/i.test(q)) {
+  if (/(online|daring|digital|internet|link|tautan|website|web)/i.test(q) || (/(baca dimana|di mana.*baca|dimana.*baca|membacanya)/i.test(q) && !/lokasi/i.test(q))) {
     return `Anda dapat membaca ${m.title} secara online (daring) melalui dua sumber digital resmi di database kami:\n1. Pindaian Naskah Asli (Flipbook Digital): tersedia di portal Khastara Perpusnas RI dengan kode panggil ${kh ? kh.code : "-"} (klik tombol "Buka Khastara" pada tabel di bawah).\n2. Teks Alih Aksara Latin: dapat dibaca langsung per pupuh/bait di portal Sastra.org dengan kode ${so ? so.code : "-"} (klik tombol "Baca Teks").\nSedangkan naskah fisiknya di Museum Sonobudoyo (${sb ? sb.code : "-"}) hanya dilayankan untuk baca di tempat.`;
+  }
+  if (/(pinjam|dipinjam|bawa pulang|meminjam|foto|difoto)/i.test(q)) {
+    return `Naskah fisik asli ${m.title} di Museum Sonobudoyo (${sb ? sb.code : "-"}) maupun Perpusnas RI (${kh ? kh.code : "-"}) bersifat langka dan rapuh sehingga TIDAK dapat dipinjam pulang dan tidak boleh difoto menggunakan lampu kilat (flash). Namun, Anda dapat membaca salinan pindaian digitalnya kapan saja secara gratis melalui portal Khastara (${kh ? kh.code : "-"}) serta teks alih aksara Latinnya di Sastra.org (${so ? so.code : "-"}).`;
+  }
+  if (/(dimana|di mana|ada di|lokasi|tempat|letak|simpan|tersimpan|aslinya|koleksi mana|institusi mana|museum mana|perpustakaan mana|berada)/i.test(q) && !/apa isi/i.test(q)) {
+    return `Naskah ${m.title} tersimpan dan dapat diakses di 3 lokasi/institusi resmi dalam database kami:\n1. Perpustakaan Nasional RI (Jakarta) & Portal Khastara — Kode panggil ${kh ? kh.code : "-"} (${kh ? kh.note : ""}). Fisiknya berada di Ruang Baca Naskah Kuno Lt. 9, Jl. Medan Merdeka Selatan No. 11, Jakarta Pusat, dan pindaian digitalnya bisa dibaca daring via tombol "Buka Khastara".\n2. Museum Sonobudoyo Yogyakarta — Kode panggil ${sb ? sb.code : "-"} (${sb ? sb.note : ""}). Fisiknya berada di Perpustakaan Naskah Unit II Ndalem Condrokiranan, Jl. Wijilan No. 27D, Yogyakarta (layanan baca di tempat).\n3. Portal Digital Sastra.org (Yayasan Sastra Lestari) — Kode katalog ${so ? so.code : "-"} (${so ? so.note : ""}), menyediakan teks alih aksara Latin secara daring via tombol "Baca Teks".`;
   }
   if (/(siapa pengarang|siapa penulis|ditulis oleh|karya siapa|pencipta|kapan ditulis|tahun berapa|abad berapa|era kapan)/i.test(q)) {
     return `${m.title} ${m.alias || ""} digubah oleh ${m.author || "pujangga tradisi klasik Jawa"} pada periode ${m.era || "masa klasik Nusantara"}. ${m.summary}`;
+  }
+  if (/(aksara apa|huruf apa|bahasa apa|bentuk apa|berapa jilid|berapa pupuh|tebal)/i.test(q)) {
+    return `Naskah ${m.title} menggunakan ${(m.attributes || []).join(", ")}. ${m.summary}`;
   }
   if (/(kode|nomor panggil|call number|sigel)/i.test(q)) {
     return `Berikut rincian nomor panggil (kode koleksi) resmi untuk ${m.title} di ketiga institusi:\n• Khastara Perpusnas RI: ${kh ? kh.code : "-"} (${kh ? kh.note : ""})\n• Museum Sonobudoyo Yogyakarta: ${sb ? sb.code : "-"} (${sb ? sb.note : ""})\n• Sastra.org: ${so ? so.code : "-"} (${so ? so.note : ""})`;
@@ -5197,23 +5206,33 @@ function classifyAndMatchQuery(rawText, activeManuscriptId = null) {
   return { type: "out", rejectedQuery: rawText };
 }
 
-async function syncDatabaseBootstrap() {
-  try {
-    const res = await fetch("api.php?action=bootstrap", { headers: { "Accept": "application/json" } });
-    if (!res.ok) return;
-    const data = await res.json();
-    if (data && data.status === "ok") {
-      if (Array.isArray(data.manuscripts) && data.manuscripts.length > 0) {
-        MANUSCRIPTS.length = 0;
-        data.manuscripts.forEach(m => MANUSCRIPTS.push(m));
-      }
-      if (data.reading_rooms && data.reading_rooms.sonobudoyo) {
-        Object.assign(SCHEDULE_LOCATIONS, data.reading_rooms);
-      }
-      renderMainView(false);
+async function callNaskaraBackend(action, fetchOpts = {}) {
+  for (const endpoint of [`/api?action=${action}`, `api.php?action=${action}`]) {
+    try {
+      const res = await fetch(endpoint, fetchOpts);
+      if (!res.ok) continue;
+      const text = await res.text();
+      if (!text || text.trim().startsWith("<?php")) continue;
+      const data = JSON.parse(text);
+      if (data && data.status === "ok") return data;
+    } catch (e) {
+      // Coba endpoint berikutnya
     }
-  } catch (e) {
-    // Fallback ke korpus lokal bila dibuka langsung lewat file://
+  }
+  return null;
+}
+
+async function syncDatabaseBootstrap() {
+  const data = await callNaskaraBackend("bootstrap", { headers: { "Accept": "application/json" } });
+  if (data && data.status === "ok") {
+    if (Array.isArray(data.manuscripts) && data.manuscripts.length > 0) {
+      MANUSCRIPTS.length = 0;
+      data.manuscripts.forEach(m => MANUSCRIPTS.push(m));
+    }
+    if (data.reading_rooms && data.reading_rooms.sonobudoyo) {
+      Object.assign(SCHEDULE_LOCATIONS, data.reading_rooms);
+    }
+    renderMainView(false);
   }
 }
 
@@ -5255,29 +5274,22 @@ async function submitUserQuestion(text, extraUserProps = {}, forcedBotReply = nu
 
   let botReply = forcedBotReply;
   if (!botReply) {
-    try {
-      const res = await fetch("api.php?action=chat", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "Accept": "application/json" },
-        body: JSON.stringify({
-          query: clean,
-          lang: state.lang,
-          session_key: session.id,
-          session_title: session.title,
-          active_manuscript_id: session.activeManuscriptId || null,
-          history: priorHistory,
-          photo_name: extraUserProps.photoName || null,
-          photo_goal: extraUserProps.photoGoalText || null
-        })
-      });
-      if (res.ok) {
-        const data = await res.json();
-        if (data && data.status === "ok" && data.reply) {
-          botReply = data.reply;
-        }
-      }
-    } catch (e) {
-      // Fallback ke klasifikasi lokal bila offline / file://
+    const data = await callNaskaraBackend("chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify({
+        query: clean,
+        lang: state.lang,
+        session_key: session.id,
+        session_title: session.title,
+        active_manuscript_id: session.activeManuscriptId || null,
+        history: priorHistory,
+        photo_name: extraUserProps.photoName || null,
+        photo_goal: extraUserProps.photoGoalText || null
+      })
+    });
+    if (data && data.reply) {
+      botReply = data.reply;
     }
   }
 
