@@ -1,0 +1,1170 @@
+{
+  "institutions": [
+    {
+      "id": 1,
+      "slug": "khastara",
+      "name": "Khastara",
+      "full_name": "Khastara — Perpustakaan Nasional RI",
+      "subtitle_id": "Perpusnas RI",
+      "subtitle_en": "National Library of Indonesia",
+      "role_id": "Repositori pindaian digital naskah kuno tingkat nasional (Flipbook/IIIF) dan Layanan Koleksi Naskah Nusantara Lantai 9 Perpusnas RI.",
+      "role_en": "National digital manuscript scan repository (Flipbook/IIIF) and 9th-Floor Nusantara Manuscript Reading Room at Perpusnas RI.",
+      "color_key": "nila",
+      "color_hex": "#2F5B70",
+      "website_url": "https://khastara.perpusnas.go.id",
+      "catalog_url": "https://khastara.perpusnas.go.id",
+      "location": "Jl. Medan Merdeka Selatan No. 11, Jakarta Pusat",
+      "phone": "(021) 3810757"
+    },
+    {
+      "id": 2,
+      "slug": "sonobudoyo",
+      "name": "Museum Sonobudoyo",
+      "full_name": "Museum Negeri Sonobudoyo Yogyakarta",
+      "subtitle_id": "Yogyakarta",
+      "subtitle_en": "Yogyakarta",
+      "role_id": "Repositori fisik manuskrip & mikrofilm tradisi Jawa (kode sigel SB, SK, PB, S) serta Layanan Perpustakaan Naskah Unit II Ndalem Condrokiranan.",
+      "role_en": "Physical Javanese manuscript & microfilm repository (call prefixes SB, SK, PB, S) and Unit II Manuscript Reading Room in Yogyakarta.",
+      "color_key": "kesumba",
+      "color_hex": "#A84E33",
+      "website_url": "https://sonobudoyo.jogjaprov.go.id",
+      "catalog_url": "https://sonobudoyo.jogjaprov.go.id",
+      "location": "Ndalem Condrokiranan, Wijilan, Yogyakarta",
+      "phone": "(0274) 373617"
+    },
+    {
+      "id": 3,
+      "slug": "sastra",
+      "name": "Sastra.org",
+      "full_name": "Yayasan Sastra Lestari (Sastra.org)",
+      "subtitle_id": "Teks sastra Jawa",
+      "subtitle_en": "Javanese literary texts",
+      "role_id": "Korpus digital alih aksara (transliterasi) huruf Jawa dan Pegon ke huruf Latin per pupuh tembang beserta leksikon Jawa Kuno–Baru.",
+      "role_en": "Open digital corpus of Latin transliterations from Javanese and Pegon scripts organized by verse canto with Kawi–Javanese lexicon.",
+      "color_key": "daun",
+      "color_hex": "#557A46",
+      "website_url": "https://www.sastra.org",
+      "catalog_url": "https://www.sastra.org",
+      "location": "Surakarta / Portal Digital Daring",
+      "phone": "info@sastra.org"
+    }
+  ],
+  "manuscripts": [
+    {
+      "id": 1,
+      "slug": "serat-centhini",
+      "title": "Serat Centhini",
+      "alias": "(Suluk Tambangraras)",
+      "author": "Tim Pujangga Surakarta atas prakarsa Adipati Anom Amangkunagara III (Sunan Pakubuwana V)",
+      "era": "1814 M (Abad ke-19)",
+      "language_id": "Bahasa Jawa",
+      "language_en": "Javanese language",
+      "script_id": "Aksara Jawa",
+      "script_en": "Javanese script",
+      "form_id": "Tembang macapat",
+      "form_en": "Macapat verse",
+      "extent_id": "12 jilid",
+      "extent_en": "12 volumes",
+      "summary_id": "Serat Centhini adalah karya sastra Jawa berbentuk tembang macapat yang disusun atas prakarsa Adipati Anom Amangkunagara III (kelak Sunan Pakubuwana V) mulai sekitar tahun 1814. Isinya sering disebut ensiklopedi budaya Jawa karena memuat sejarah, agama, adat, pengobatan, hingga kuliner.",
+      "summary_en": "Serat Centhini is a monumental Javanese macapat work commissioned by Crown Prince Amangkunagara III (later Sunan Pakubuwana V) around 1814. Often called an encyclopedia of Javanese culture, it covers history, religion, customs, traditional medicine, and cuisine.",
+      "volume_summary_id": "Serat Centhini terdiri atas 12 jilid (722 pupuh tembang macapat): Jilid 1–4 mengisahkan pengembaraan Putra Giri (Jayengresmi, Jayengsari, Rancangkapti) pasca runtuhnya Giri Kedaton; Jilid 5–9 memuat perjalanan Mas Cebolang serta uraian ilmu falak, primbon, arsitektur, pengobatan tradisional, dan kuliner Jawa; Jilid 10–12 memuat wejangan suluk tasawuf hingga pertemuan kembali keluarga Giri.",
+      "keywords": "centhini,centini,tambangraras,pakubuwana v,pakubuwono v,nk 0127,g 17,sb 0453,so 1814,kuliner,pengobatan,ensiklopedi",
+      "followups": [
+        "Ringkasan per jilid",
+        "Jadwal baca di Sonobudoyo"
+      ],
+      "holdings": [
+        {
+          "inst_id": 1,
+          "inst_slug": "khastara",
+          "code": "NK 0127 / G 17",
+          "note_id": "Pindaian digital naskah, dapat dibaca daring",
+          "note_en": "Digital manuscript scan, readable online",
+          "url": "https://khastara.perpusnas.go.id"
+        },
+        {
+          "inst_id": 2,
+          "inst_slug": "sonobudoyo",
+          "code": "SB 0453 / PB A.187",
+          "note_id": "Naskah fisik, hanya dibaca di tempat",
+          "note_en": "Physical manuscript, on-site reading only",
+          "url": "https://sonobudoyo.jogjaprov.go.id"
+        },
+        {
+          "inst_id": 3,
+          "inst_slug": "sastra",
+          "code": "SO 1814 (Kamajaya)",
+          "note_id": "Teks alih aksara Latin per pupuh",
+          "note_en": "Latin transliteration text organized by canto",
+          "url": "https://www.sastra.org"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "slug": "babad-diponegoro",
+      "title": "Babad Diponegoro",
+      "alias": "(Autobiografi Pangeran Diponegoro)",
+      "author": "Pangeran Diponegoro (Sultan Abdulhamid Herucakra)",
+      "era": "1831 – 1832 M",
+      "language_id": "Bahasa Jawa",
+      "language_en": "Javanese language",
+      "script_id": "Aksara Arab Pegon & Carakan",
+      "script_en": "Arabic Pegon & Carakan",
+      "form_id": "Tembang macapat",
+      "form_en": "Macapat verse",
+      "extent_id": "UNESCO MoW 2013",
+      "extent_en": "UNESCO MoW 2013",
+      "summary_id": "Babad Diponegoro adalah naskah autobiografi Pangeran Diponegoro yang ditulis saat menjalani pengasingan di Manado dan Makassar (1831–1832). Memuat kisah Perang Jawa serta perjalanan hidup penulisnya, dan telah diakui UNESCO sebagai Memory of the World pada tahun 2013.",
+      "summary_en": "Babad Diponegoro is Prince Diponegoro's autobiography written in exile in Manado and Makassar (1831–1832), chronicling the Java War and his life. Inscribed in UNESCO Memory of the World in 2013.",
+      "volume_summary_id": "Terbagi menjadi dua bagian besar: bagian pertama mengisahkan sejarah Mataram hingga masa muda Pangeran Diponegoro di Tegalrejo; bagian kedua merekam jalannya Perang Jawa (1825–1830) hingga penangkapan di Magelang.",
+      "keywords": "diponegoro,dipanagara,manado,makassar,pegon,kbg 282,br 149,perang jawa,autobiografi,unesco",
+      "followups": [
+        "Tampilkan naskah beraksara Pegon di Khastara",
+        "Jadwal baca di Sonobudoyo"
+      ],
+      "holdings": [
+        {
+          "inst_id": 1,
+          "inst_slug": "khastara",
+          "code": "KBG 282 / Br. 149",
+          "note_id": "Pindaian digital di Khastara; fisik dilayankan di Lantai 9 Perpusnas",
+          "note_en": "Digital scan on Khastara; physical copy on Floor 9 Perpusnas",
+          "url": "https://khastara.perpusnas.go.id"
+        },
+        {
+          "inst_id": 2,
+          "inst_slug": "sonobudoyo",
+          "code": "SB 0149 / SK 84",
+          "note_id": "Salinan fisik babad Perang Jawa, baca di ruang perpustakaan",
+          "note_en": "Physical Java War babad variant, on-site reading",
+          "url": "https://sonobudoyo.jogjaprov.go.id"
+        },
+        {
+          "inst_id": 3,
+          "inst_slug": "sastra",
+          "code": "SO 1832 (Babad)",
+          "note_id": "Teks alih aksara Latin & rujukan babad klasik daring",
+          "note_en": "Online Latin transliteration & classical babad reference",
+          "url": "https://www.sastra.org"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "slug": "serat-wulangreh",
+      "title": "Serat Wulangreh",
+      "alias": "(Piwulang Sri Susuhunan Pakubuwana IV)",
+      "author": "Sri Susuhunan Pakubuwana IV",
+      "era": "Awal Abad ke-19",
+      "language_id": "Bahasa Jawa",
+      "language_en": "Javanese language",
+      "script_id": "Aksara Jawa & Latin",
+      "script_en": "Javanese & Latin script",
+      "form_id": "Tembang macapat",
+      "form_en": "Macapat verse",
+      "extent_id": "13 pupuh",
+      "extent_en": "13 cantos",
+      "summary_id": "Serat Wulangreh adalah karya piwulang macapat termasyhur dari Kasunanan Surakarta gubahan Sri Susuhunan Pakubuwana IV yang mengajarkan etika kepemimpinan, bakti kepada orang tua dan guru, serta tata krama bermasyarakat dalam 13 pupuh (dimulai dari Dhandhanggula).",
+      "summary_en": "Serat Wulangreh is a renowned Surakarta macapat didactic text by Susuhunan Pakubuwana IV teaching leadership ethics, filial piety, respect for teachers, and social conduct across 13 cantos.",
+      "volume_summary_id": "Memuat 13 pupuh: Dhandhanggula, Kinanthi, Gambuh, Pangkur, Maskumambang, Megatruh, Durma, Wirangrong, Pucung, Mijil, Asmaradana, Sinom, dan Girisa.",
+      "keywords": "wulangreh,pakubuwana iv,pakubuwono iv,dhandhanggula,kinanthi,tata krama,kepemimpinan,piwulang",
+      "followups": [
+        "Apa isi Serat Wedhatama?",
+        "Alih aksara Jawa ke Latin"
+      ],
+      "holdings": [
+        {
+          "inst_id": 1,
+          "inst_slug": "khastara",
+          "code": "NB 0084 / KBG 239",
+          "note_id": "Pindaian digital naskah piwulang Surakarta di Khastara",
+          "note_en": "Digital scan of Surakarta didactic manuscript on Khastara",
+          "url": "https://khastara.perpusnas.go.id"
+        },
+        {
+          "inst_id": 2,
+          "inst_slug": "sonobudoyo",
+          "code": "PB A.112 / SB 94",
+          "note_id": "Naskah fisik tulis tangan, hanya dibaca di tempat",
+          "note_en": "Handwritten physical manuscript, on-site reading only",
+          "url": "https://sonobudoyo.jogjaprov.go.id"
+        },
+        {
+          "inst_id": 3,
+          "inst_slug": "sastra",
+          "code": "SO 0419 (Wulangreh)",
+          "note_id": "Teks alih aksara Latin lengkap 13 pupuh tembang",
+          "note_en": "Complete 13-canto Latin transliteration text",
+          "url": "https://www.sastra.org"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "slug": "babad-tanah-jawi",
+      "title": "Babad Tanah Jawi",
+      "alias": "(Kronik Silsilah Raja-Raja Jawa)",
+      "author": "Pujangga Keraton Mataram / Surakarta (Carik Brahmadipura dkk.)",
+      "era": "Abad ke-18 s.d. ke-19",
+      "language_id": "Bahasa Jawa",
+      "language_en": "Javanese language",
+      "script_id": "Aksara Jawa (Carakan)",
+      "script_en": "Javanese Carakan script",
+      "form_id": "Tembang macapat",
+      "form_en": "Macapat verse",
+      "extent_id": "31 jilid (edisi Balai Pustaka)",
+      "extent_en": "31 volumes",
+      "summary_id": "Babad Tanah Jawi adalah babad sejarah Jawa yang merekam silsilah raja-raja serta dinamika kerajaan di Pulau Jawa dari masa Majapahit, Demak, Pajang, hingga Mataram Islam.",
+      "summary_en": "Babad Tanah Jawi is a major Javanese historical chronicle tracing royal genealogies and kingdoms from Majapahit, Demak, and Pajang to Islamic Mataram.",
+      "volume_summary_id": "",
+      "keywords": "tanah jawi,tanah jawa,s 22,s 23,s 28,s 30,sk 102,sk 131,sb 57,sb 88,sb 24,pb a 306,pajang,silsilah",
+      "followups": [
+        "Apa isi Babad Giyanti?",
+        "Jadwal baca di Sonobudoyo"
+      ],
+      "holdings": [
+        {
+          "inst_id": 1,
+          "inst_slug": "khastara",
+          "code": "KBG 0210 / Br. 30",
+          "note_id": "Pindaian digital koleksi babad Jawa di portal Khastara",
+          "note_en": "Digital scan in Khastara national babad collection",
+          "url": "https://khastara.perpusnas.go.id"
+        },
+        {
+          "inst_id": 2,
+          "inst_slug": "sonobudoyo",
+          "code": "S 22 (SK 102) / PB A.306",
+          "note_id": "Arsip naskah fisik dan mikrofilm di ruang baca Sonobudoyo",
+          "note_en": "Physical manuscript & microfilm in Sonobudoyo reading room",
+          "url": "https://sonobudoyo.jogjaprov.go.id"
+        },
+        {
+          "inst_id": 3,
+          "inst_slug": "sastra",
+          "code": "SO 1788 (Babad)",
+          "note_id": "Teks digital alih aksara Latin per jilid tersedia daring",
+          "note_en": "Open-access Latin transliteration digital text by volume",
+          "url": "https://www.sastra.org"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "slug": "serat-wedhatama",
+      "title": "Serat Wedhatama",
+      "alias": "(Karya K.G.P.A.A. Mangkunegara IV)",
+      "author": "K.G.P.A.A. Mangkunegara IV",
+      "era": "Abad ke-19",
+      "language_id": "Bahasa Jawa",
+      "language_en": "Javanese language",
+      "script_id": "Aksara Jawa & Latin",
+      "script_en": "Javanese & Latin script",
+      "form_id": "Tembang macapat",
+      "form_en": "Macapat verse",
+      "extent_id": "5 pupuh (100 pada)",
+      "extent_en": "5 cantos (100 stanzas)",
+      "summary_id": "Serat Wedhatama adalah karya piwulang moralistis-didaktis dalam bentuk tembang macapat (Pangkur, Sinom, Pucung, Gambuh, Kinanthi) yang membahas pengendalian diri, budi pekerti luhur, dan falsafah sembah catur Jawa.",
+      "summary_en": "Serat Wedhatama is a didactic moral treatise in macapat verse (Pangkur, Sinom, Pucung, Gambuh, Kinanthi) addressing self-discipline, noble character, and Javanese spiritual philosophy.",
+      "volume_summary_id": "",
+      "keywords": "wedhatama,wedatama,mangkunegara,budi pekerti,piwulang,pangkur,sinom,pucung,gambuh",
+      "followups": [
+        "Siapa pengarang Serat Wulangreh?",
+        "Jadwal baca di Sonobudoyo"
+      ],
+      "holdings": [
+        {
+          "inst_id": 1,
+          "inst_slug": "khastara",
+          "code": "MN 0312 / KBG 402",
+          "note_id": "Pindaian digital naskah karya piwulang di Khastara",
+          "note_en": "Digital scan of didactic manuscript on Khastara",
+          "url": "https://khastara.perpusnas.go.id"
+        },
+        {
+          "inst_id": 2,
+          "inst_slug": "sonobudoyo",
+          "code": "SB 0219 / SK 67",
+          "note_id": "Naskah fisik koleksi sastra piwulang, baca di tempat",
+          "note_en": "Physical manuscript in didactic collection, on-site reading",
+          "url": "https://sonobudoyo.jogjaprov.go.id"
+        },
+        {
+          "inst_id": 3,
+          "inst_slug": "sastra",
+          "code": "SO 1857 (Wedhatama)",
+          "note_id": "Teks alih aksara Latin bebas diakses per pupuh",
+          "note_en": "Freely accessible Latin transliteration by canto",
+          "url": "https://www.sastra.org"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "slug": "serat-ajisaka",
+      "title": "Serat Ajisaka",
+      "alias": "(Kisah Asal-Usul Aksara Jawa Hanacaraka)",
+      "author": "Anonim (Tradisi Sastra Klasik Jawa)",
+      "era": "Abad ke-19",
+      "language_id": "Bahasa Jawa",
+      "language_en": "Javanese language",
+      "script_id": "Aksara Jawa",
+      "script_en": "Javanese script",
+      "form_id": "Tembang macapat",
+      "form_en": "Macapat verse",
+      "extent_id": "1 jilid naskah",
+      "extent_en": "1 manuscript volume",
+      "summary_id": "Serat Ajisaka adalah naskah sastra klasik Jawa yang mengisahkan perjalanan Prabu Ajisaka mengalahkan Dewatacengkar di Medang Kamulan serta kesetiaan Sembada dan Dora yang melahirkan urutan 20 aksara Jawa (Hanacaraka).",
+      "summary_en": "Serat Ajisaka is a classical Javanese narrative recounting the legend of King Ajisaka defeating Dewatacengkar and the origin of the 20 Javanese Hanacaraka letters.",
+      "volume_summary_id": "",
+      "keywords": "ajisaka,aji saka,s 17,s 18,sb 3,sk 11,hanacaraka,asal usul aksara",
+      "followups": [
+        "Alih aksara Jawa ke Latin",
+        "Jadwal baca di Sonobudoyo"
+      ],
+      "holdings": [
+        {
+          "inst_id": 1,
+          "inst_slug": "khastara",
+          "code": "KBG 0183 / Br. 214",
+          "note_id": "Pindaian digital naskah Serat Ajisaka di Khastara",
+          "note_en": "Digital scan of Serat Ajisaka on Khastara",
+          "url": "https://khastara.perpusnas.go.id"
+        },
+        {
+          "inst_id": 2,
+          "inst_slug": "sonobudoyo",
+          "code": "S 17 (SB 3) / S 18 (SK 11)",
+          "note_id": "Naskah fisik tersimpan di Museum Sonobudoyo (baca di tempat)",
+          "note_en": "Physical manuscript at Museum Sonobudoyo (on-site reading)",
+          "url": "https://sonobudoyo.jogjaprov.go.id"
+        },
+        {
+          "inst_id": 3,
+          "inst_slug": "sastra",
+          "code": "SO 1886 (Ajisaka)",
+          "note_id": "Teks alih aksara Latin tersedia daring di Sastra.org",
+          "note_en": "Latin transliteration text available on Sastra.org",
+          "url": "https://www.sastra.org"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "slug": "serat-dahor-palak",
+      "title": "Serat Dahor Palak, Momana, dan Serat Kandha",
+      "alias": "(Primbon Penanggalan & Kisah Tradisi Jawa)",
+      "author": "Pujangga Keraton Jawa",
+      "era": "Abad ke-18 s.d. ke-19",
+      "language_id": "Bahasa Jawa",
+      "language_en": "Javanese language",
+      "script_id": "Aksara Jawa",
+      "script_en": "Javanese script",
+      "form_id": "Prosa & Tembang",
+      "form_en": "Prose & Verse",
+      "extent_id": "Bundel naskah S 1 – S 12",
+      "extent_en": "Manuscript bundle S 1 – S 12",
+      "summary_id": "Kelompok naskah klasik koleksi Sonobudoyo yang memuat pengetahuan falak/perbintangan tradisional, primbon penanggalan, sengkalan (Momana), serta kisah tradisi Jawa seperti Serat Kandha Adam Dumugi Dewi Sri.",
+      "summary_en": "Classical manuscripts containing traditional calendrical knowledge (primbon), chronograms (Momana), and Javanese narratives such as Serat Kandha Adam Dumugi Dewi Sri.",
+      "volume_summary_id": "",
+      "keywords": "dahor palak,dahor,palak,momana,kandha,s 1,s 2,s 12,sk 100,pbc 172,pba 66,pb a 56,primbon,dewi sri",
+      "followups": [
+        "Jadwal baca di Sonobudoyo",
+        "Apa isi Serat Centhini dan di mana naskahnya disimpan?"
+      ],
+      "holdings": [
+        {
+          "inst_id": 1,
+          "inst_slug": "khastara",
+          "code": "KBG 0512 (Serat Kandha)",
+          "note_id": "Katalog dan pindaian pembanding Serat Kandha di Khastara",
+          "note_en": "Comparative Serat Kandha scan on Khastara",
+          "url": "https://khastara.perpusnas.go.id"
+        },
+        {
+          "inst_id": 2,
+          "inst_slug": "sonobudoyo",
+          "code": "S 1 (SK 100) / S 2 (PBC 172) / S 12 (PBA 66)",
+          "note_id": "Baca di tempat melalui komputer alih media lantai 2 Sonobudoyo",
+          "note_en": "On-site reading via 2nd-floor terminal at Sonobudoyo",
+          "url": "https://sonobudoyo.jogjaprov.go.id"
+        },
+        {
+          "inst_id": 3,
+          "inst_slug": "sastra",
+          "code": "SO 1802 (Momana)",
+          "note_id": "Teks alih aksara Serat Momana & sengkalan daring",
+          "note_en": "Online Latin transliteration of Serat Momana",
+          "url": "https://www.sastra.org"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "slug": "kakawin-nagarakretagama",
+      "title": "Kakawin Nagarakretagama",
+      "alias": "(Desawarnana — Mpu Prapanca)",
+      "author": "Mpu Prapanca",
+      "era": "1365 M (Era Majapahit)",
+      "language_id": "Bahasa Jawa Kuno",
+      "language_en": "Old Javanese",
+      "script_id": "Aksara Bali / Jawa Kuno",
+      "script_en": "Balinese / Old Javanese script",
+      "form_id": "Kakawin Lontar",
+      "form_en": "Palm-leaf Kakawin",
+      "extent_id": "98 pupuh (UNESCO MoW)",
+      "extent_en": "98 cantos (UNESCO MoW)",
+      "summary_id": "Pujasastra agung masa pemerintahan Raja Hayam Wuruk di Majapahit (1365 M) yang menguraikan tata kota keraton, perjalanan kerajaan, wilayah Nusantara, dan upacara keagamaan. Diakui UNESCO sebagai Memory of the World.",
+      "summary_en": "Major 1365 CE Old Javanese court eulogy under King Hayam Wuruk describing Majapahit governance, royal tours, and Nusantara geopolitics. Inscribed in UNESCO Memory of the World.",
+      "volume_summary_id": "",
+      "keywords": "nagarakretagama,negarakertagama,desawarnana,decawarnana,prapanca,br 493,nb 9,l or 5023,hayam wuruk,gajah mada,lontar",
+      "followups": [
+        "Apa isi Kakawin Sutasoma?",
+        "Bagaimana cara membaca naskah digital di Khastara?"
+      ],
+      "holdings": [
+        {
+          "inst_id": 1,
+          "inst_slug": "khastara",
+          "code": "NB 9 / BR 493 (eks L Or 5023)",
+          "note_id": "Pindaian lontar digital tersedia daring di Khastara Perpusnas",
+          "note_en": "Digital palm-leaf scans available online on Khastara",
+          "url": "https://khastara.perpusnas.go.id"
+        },
+        {
+          "inst_id": 2,
+          "inst_slug": "sonobudoyo",
+          "code": "SB 0091 (Salinan Kawi)",
+          "note_id": "Rujukan salinan transliterasi & kajian di perpustakaan museum",
+          "note_en": "Transliteration reference copy in museum library",
+          "url": "https://sonobudoyo.jogjaprov.go.id"
+        },
+        {
+          "inst_id": 3,
+          "inst_slug": "sastra",
+          "code": "SO 1365 (Desawarnana)",
+          "note_id": "Teks alih aksara Latin & rujukan Jawa Kuno daring",
+          "note_en": "Online Latin transliteration & Old Javanese reference",
+          "url": "https://www.sastra.org"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "slug": "kakawin-sutasoma",
+      "title": "Kakawin Sutasoma",
+      "alias": "(Purusadasanta — Mpu Tantular)",
+      "author": "Mpu Tantular",
+      "era": "Abad ke-14 M (Era Majapahit)",
+      "language_id": "Bahasa Jawa Kuno",
+      "language_en": "Old Javanese",
+      "script_id": "Aksara Jawa Kuno / Bali",
+      "script_en": "Old Javanese / Balinese script",
+      "form_id": "Kakawin Lontar",
+      "form_en": "Palm-leaf Kakawin",
+      "extent_id": "148 pupuh",
+      "extent_en": "148 cantos",
+      "summary_id": "Karya kakawin Jawa Kuno gubahan Mpu Tantular berlatar kisah Pangeran Sutasoma yang mengajarkan kerukunan Siwa-Buddha dan memuat semboyan nasional 'Bhinneka Tunggal Ika Tan Hana Dharma Mangrwa'.",
+      "summary_en": "Old Javanese kakawin by Mpu Tantular recounting Prince Sutasoma's spiritual ideals and containing the famous national motto 'Bhinneka Tunggal Ika'.",
+      "volume_summary_id": "",
+      "keywords": "sutasoma,tantular,bhinneka tunggal ika,bhinneka,tan hana dharma mangrwa,purusadasanta",
+      "followups": [
+        "Apa isi Kakawin Nagarakretagama?",
+        "Bagaimana cara membaca naskah digital di Khastara?"
+      ],
+      "holdings": [
+        {
+          "inst_id": 1,
+          "inst_slug": "khastara",
+          "code": "BR 0318 / NB 42",
+          "note_id": "Pindaian lontar Kakawin Sutasoma di portal Khastara Perpusnas",
+          "note_en": "Digital palm-leaf scan of Kakawin Sutasoma on Khastara",
+          "url": "https://khastara.perpusnas.go.id"
+        },
+        {
+          "inst_id": 2,
+          "inst_slug": "sonobudoyo",
+          "code": "SB 0104",
+          "note_id": "Naskah salinan & suntingan filologi di ruang baca museum",
+          "note_en": "Manuscript copy & philological edition in museum reading room",
+          "url": "https://sonobudoyo.jogjaprov.go.id"
+        },
+        {
+          "inst_id": 3,
+          "inst_slug": "sastra",
+          "code": "SO 1380 (Sutasoma)",
+          "note_id": "Rujukan isi & teks alih aksara Latin sastra Jawa Kuno",
+          "note_en": "Reference and Latin transliterated text online",
+          "url": "https://www.sastra.org"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "slug": "babad-ngayogyakarta",
+      "title": "Babad Ngayogyakarta",
+      "alias": "(Kronik Kasultanan Ngayogyakarta Hadiningrat)",
+      "author": "Pujangga Keraton Yogyakarta",
+      "era": "Abad ke-18 s.d. ke-19",
+      "language_id": "Bahasa Jawa",
+      "language_en": "Javanese language",
+      "script_id": "Aksara Jawa (Carakan)",
+      "script_en": "Javanese Carakan script",
+      "form_id": "Tembang macapat",
+      "form_en": "Macapat verse",
+      "extent_id": "Multi-jilid (SB 135 – SB 177)",
+      "extent_en": "Multi-volume (SB 135 – SB 177)",
+      "summary_id": "Kelompok naskah historiografi Jawa yang merekam peristiwa politik, pergantian takhta sultan, tata pemerintahan, dan dinamika sejarah Kasultanan Ngayogyakarta Hadiningrat.",
+      "summary_en": "Historical Javanese chronicles documenting royal succession, court politics, and events in the Yogyakarta Sultanate.",
+      "volume_summary_id": "",
+      "keywords": "ngayogyakarta,jogja,yogyakarta,sb 135,sb 136,sb 141a,sb 141b,sb 144b,sb 177,sk 169,sk 113,sk 96,pb a 280,pb g 54",
+      "followups": [
+        "Jadwal baca di Sonobudoyo",
+        "Apa isi Babad Giyanti?"
+      ],
+      "holdings": [
+        {
+          "inst_id": 1,
+          "inst_slug": "khastara",
+          "code": "MF-SONO 135 / KBG",
+          "note_id": "Rol mikrofilm & indeks katalog nasional di Perpusnas RI",
+          "note_en": "Microfilm reel & national catalog index at Perpusnas RI",
+          "url": "https://khastara.perpusnas.go.id"
+        },
+        {
+          "inst_id": 2,
+          "inst_slug": "sonobudoyo",
+          "code": "SB 135 / SB 136 / SK 169 / PB A.280",
+          "note_id": "Naskah fisik asli & mikrofilm di ruang baca Sonobudoyo",
+          "note_en": "Original physical manuscripts & microfilm at Sonobudoyo",
+          "url": "https://sonobudoyo.jogjaprov.go.id"
+        },
+        {
+          "inst_id": 3,
+          "inst_slug": "sastra",
+          "code": "SO 1870 (Ngayogyakarta)",
+          "note_id": "Teks alih aksara Latin babad sejarah Yogyakarta daring",
+          "note_en": "Latin transliteration of Yogyakarta chronicles online",
+          "url": "https://www.sastra.org"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "slug": "babad-giyanti",
+      "title": "Babad Giyanti",
+      "alias": "(Palihan Nagari 1755 — R.Ng. Yasadipura I)",
+      "author": "R.Ng. Yasadipura I",
+      "era": "Abad ke-18",
+      "language_id": "Bahasa Jawa",
+      "language_en": "Javanese language",
+      "script_id": "Aksara Jawa & Latin",
+      "script_en": "Javanese & Latin script",
+      "form_id": "Tembang macapat",
+      "form_en": "Macapat verse",
+      "extent_id": "21 jilid (edisi Bale Pustaka)",
+      "extent_en": "21 volumes",
+      "summary_id": "Karya sejarah berbentuk tembang macapat mengenai runtuhnya Kartasura, Perang Takhta Jawa Ketiga, hingga Perjanjian Giyanti (1755) yang membagi Mataram menjadi Kasunanan Surakarta dan Kasultanan Yogyakarta.",
+      "summary_en": "Macapat historical chronicle detailing the fall of Kartasura and the 1755 Treaty of Giyanti dividing Mataram into Surakarta and Yogyakarta.",
+      "volume_summary_id": "",
+      "keywords": "giyanti,palihan nagari,kbg 154,kbg 689,yasadipura,1755,mangkubumi",
+      "followups": [
+        "Apa isi Babad Tanah Jawi?",
+        "Apa isi Babad Ngayogyakarta?"
+      ],
+      "holdings": [
+        {
+          "inst_id": 1,
+          "inst_slug": "khastara",
+          "code": "KBG 154 / KBG 689",
+          "note_id": "Pindaian digital koleksi Bataviaasch Genootschap di Khastara",
+          "note_en": "Digital scan from KBG collection on Khastara",
+          "url": "https://khastara.perpusnas.go.id"
+        },
+        {
+          "inst_id": 2,
+          "inst_slug": "sonobudoyo",
+          "code": "SB 0140 / SK 105",
+          "note_id": "Naskah fisik babad Palihan Nagari, baca di tempat",
+          "note_en": "Physical Palihan Nagari chronicle, on-site reading",
+          "url": "https://sonobudoyo.jogjaprov.go.id"
+        },
+        {
+          "inst_id": 3,
+          "inst_slug": "sastra",
+          "code": "SO 1755 (Babad Giyanti)",
+          "note_id": "Teks alih aksara Latin lengkap 21 jilid di Sastra.org",
+          "note_en": "Complete 21-volume Latin transliteration on Sastra.org",
+          "url": "https://www.sastra.org"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "slug": "babad-demak-mataram",
+      "title": "Babad Demak Dumugi Mataram",
+      "alias": "(Transisi Kesultanan Demak ke Mataram Islam)",
+      "author": "Pujangga Tradisi Babad Jawa",
+      "era": "Abad ke-18 s.d. ke-19",
+      "language_id": "Bahasa Jawa",
+      "language_en": "Javanese language",
+      "script_id": "Aksara Jawa",
+      "script_en": "Javanese script",
+      "form_id": "Tembang macapat",
+      "form_en": "Macapat verse",
+      "extent_id": "1 bundel naskah",
+      "extent_en": "1 manuscript volume",
+      "summary_id": "Naskah babad yang merangkai sejarah transisi kekuasaan Islam-Jawa dari masa Kesultanan Demak Bintara, Keraton Pajang, hingga berdirinya Kerajaan Mataram Islam di bawah Panembahan Senapati.",
+      "summary_en": "Historical babad tracing the political and cultural transition from the Demak Sultanate and Pajang to the founding of Islamic Mataram.",
+      "volume_summary_id": "",
+      "keywords": "demak dumugi mataram,demak,mataram,sk 79,sb 144a,senapati",
+      "followups": [
+        "Apa isi Babad Tanah Jawi?",
+        "Jadwal baca di Sonobudoyo"
+      ],
+      "holdings": [
+        {
+          "inst_id": 1,
+          "inst_slug": "khastara",
+          "code": "KBG 0311 (Babad Demak)",
+          "note_id": "Pindaian naskah pembanding Babad Demak di Khastara",
+          "note_en": "Comparative Babad Demak digital scan on Khastara",
+          "url": "https://khastara.perpusnas.go.id"
+        },
+        {
+          "inst_id": 2,
+          "inst_slug": "sonobudoyo",
+          "code": "SK 79 / SB 144a",
+          "note_id": "Naskah fisik dilayankan di ruang baca Museum Sonobudoyo",
+          "note_en": "Physical manuscript served in Museum Sonobudoyo reading room",
+          "url": "https://sonobudoyo.jogjaprov.go.id"
+        },
+        {
+          "inst_id": 3,
+          "inst_slug": "sastra",
+          "code": "SO 1821 (Babad Demak)",
+          "note_id": "Teks babad pembanding tersedia daring dalam huruf Latin",
+          "note_en": "Comparable babad texts available online in Latin script",
+          "url": "https://www.sastra.org"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "slug": "serat-babad-majapahit",
+      "title": "Serat Babad Majapahit",
+      "alias": "(Kisah Raden Wijaya & Dinasti Majapahit)",
+      "author": "Pujangga Tradisi Babad Jawa",
+      "era": "Abad ke-19",
+      "language_id": "Bahasa Jawa",
+      "language_en": "Javanese language",
+      "script_id": "Aksara Jawa",
+      "script_en": "Javanese script",
+      "form_id": "Tembang macapat",
+      "form_en": "Macapat verse",
+      "extent_id": "1 jilid (SK 148)",
+      "extent_en": "1 volume (SK 148)",
+      "summary_id": "Naskah babad tradisi Jawa mengenai kisah berdirinya Kerajaan Majapahit oleh Raden Wijaya, masa kejayaan Hayam Wuruk dan Patih Gajah Mada, hingga surutnya Majapahit dalam perspektif pujangga Jawa.",
+      "summary_en": "Javanese chronicle recounting the founding of Majapahit by Raden Wijaya, its golden age, and its decline in court literary tradition.",
+      "volume_summary_id": "",
+      "keywords": "babad majapahit,majapahit,sk 148,raden wijaya,brawijaya",
+      "followups": [
+        "Apa isi Kakawin Nagarakretagama?",
+        "Jadwal baca di Sonobudoyo"
+      ],
+      "holdings": [
+        {
+          "inst_id": 1,
+          "inst_slug": "khastara",
+          "code": "KBG 0198 (Majapahit)",
+          "note_id": "Pindaian varian Babad Majapahit di portal Khastara",
+          "note_en": "Comparative Babad Majapahit scan on Khastara",
+          "url": "https://khastara.perpusnas.go.id"
+        },
+        {
+          "inst_id": 2,
+          "inst_slug": "sonobudoyo",
+          "code": "SK 148",
+          "note_id": "Naskah fisik tersimpan di perpustakaan Museum Sonobudoyo",
+          "note_en": "Physical manuscript held at Museum Sonobudoyo library",
+          "url": "https://sonobudoyo.jogjaprov.go.id"
+        },
+        {
+          "inst_id": 3,
+          "inst_slug": "sastra",
+          "code": "SO 1882 (Majapahit)",
+          "note_id": "Teks alih aksara Latin babad periode Majapahit daring",
+          "note_en": "Online Latin transliteration of Majapahit chronicles",
+          "url": "https://www.sastra.org"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "slug": "serat-dewaruci",
+      "title": "Serat Dewaruci",
+      "alias": "(Suluk Dewaruci — Pencarian Tirta Amerta)",
+      "author": "R.Ng. Yasadipura I (Tradisi Suluk Jawa)",
+      "era": "Abad ke-18 s.d. ke-19",
+      "language_id": "Bahasa Jawa",
+      "language_en": "Javanese language",
+      "script_id": "Aksara Jawa (Dluwang & Kertas Eropa)",
+      "script_en": "Javanese script (Dluwang & European paper)",
+      "form_id": "Tembang macapat",
+      "form_en": "Macapat verse",
+      "extent_id": "1 jilid suluk",
+      "extent_en": "1 suluk volume",
+      "summary_id": "Mengisahkan pencarian spiritual Bima (Werkudara) menemukan air suci kehidupan (Tirta Pawitra/Amerta) hingga bertemu sosok kerdil Dewaruci di samudra sebagai lambang penyatuan mistik hamba dan Tuhan (Manunggaling Kawula Gusti).",
+      "summary_en": "Allegorical Javanese suluk following Bima's spiritual quest for the water of life and his mystical encounter with Dewaruci.",
+      "volume_summary_id": "",
+      "keywords": "dewaruci,dewa ruci,bima,werkudara,tirta amerta,perwitosari,br 77,kbg 917",
+      "followups": [
+        "Apa isi Serat Cabolek?",
+        "Bagaimana cara membaca naskah digital di Khastara?"
+      ],
+      "holdings": [
+        {
+          "inst_id": 1,
+          "inst_slug": "khastara",
+          "code": "Br. 77 / KBG 917",
+          "note_id": "Pindaian digital naskah Serat Dewaruci di Khastara Perpusnas",
+          "note_en": "Digital scan of Serat Dewaruci on Khastara Perpusnas",
+          "url": "https://khastara.perpusnas.go.id"
+        },
+        {
+          "inst_id": 2,
+          "inst_slug": "sonobudoyo",
+          "code": "PB A.154 / SB 62",
+          "note_id": "Naskah fisik suluk mistik Jawa, baca di ruang perpustakaan",
+          "note_en": "Physical mystical suluk manuscript, reading room access",
+          "url": "https://sonobudoyo.jogjaprov.go.id"
+        },
+        {
+          "inst_id": 3,
+          "inst_slug": "sastra",
+          "code": "SO 1840 (Dewaruci)",
+          "note_id": "Teks alih aksara Latin Serat Dewaruci tersedia daring",
+          "note_en": "Latin transliteration of Serat Dewaruci online",
+          "url": "https://www.sastra.org"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "slug": "serat-kalatidha",
+      "title": "Serat Kalatidha",
+      "alias": "(Puisi Zaman Edan — R.Ng. Ranggawarsita)",
+      "author": "R.Ng. Ranggawarsita",
+      "era": "Abad ke-19 (sekitar 1860 M)",
+      "language_id": "Bahasa Jawa",
+      "language_en": "Javanese language",
+      "script_id": "Aksara Jawa & Latin",
+      "script_en": "Javanese & Latin script",
+      "form_id": "Tembang Sinom",
+      "form_en": "Sinom macapat meter",
+      "extent_id": "12 pada (bait) Sinom",
+      "extent_en": "12 Sinom stanzas",
+      "summary_id": "Karya reflektif Pujangga Keraton Surakarta R.Ng. Ranggawarsita dalam 12 bait tembang Sinom yang terkenal dengan ungkapan 'zaman edan' (amenangi zaman edan) sebagai kritik sosial dan seruan agar manusia tetap eling lan waspada.",
+      "summary_en": "Reflective 12-stanza Sinom poem by Surakarta court poet Ranggawarsita, famous for its 'age of madness' (zaman edan) critique and call for mindfulness (eling lan waspada).",
+      "volume_summary_id": "",
+      "keywords": "kalatidha,kalatida,ranggawarsita,ronggowarsito,zaman edan,jaman edan,kalabendu,eling lan waspada",
+      "followups": [
+        "Apa isi Serat Wedhatama?",
+        "Carikan teks Serat Wulangreh di Sastra.org."
+      ],
+      "holdings": [
+        {
+          "inst_id": 1,
+          "inst_slug": "khastara",
+          "code": "KBG 0418 / Br. 390",
+          "note_id": "Pindaian arsip karya Ranggawarsita di Khastara Perpusnas",
+          "note_en": "Archival scan of Ranggawarsita works on Khastara",
+          "url": "https://khastara.perpusnas.go.id"
+        },
+        {
+          "inst_id": 2,
+          "inst_slug": "sonobudoyo",
+          "code": "SB 0208 / PB A.91",
+          "note_id": "Naskah fisik himpunan sastra jangka & piwulang Surakarta",
+          "note_en": "Physical manuscript in Surakarta prophetic/didactic collection",
+          "url": "https://sonobudoyo.jogjaprov.go.id"
+        },
+        {
+          "inst_id": 3,
+          "inst_slug": "sastra",
+          "code": "SO 1860 (Kalatidha)",
+          "note_id": "Teks alih aksara Latin lengkap 12 bait Sinom daring",
+          "note_en": "Complete 12-stanza Sinom Latin transliteration online",
+          "url": "https://www.sastra.org"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "slug": "serat-tripama",
+      "title": "Serat Tripama",
+      "alias": "(Tiga Teladan Kesatria — K.G.P.A.A. Mangkunegara IV)",
+      "author": "K.G.P.A.A. Mangkunegara IV",
+      "era": "Abad ke-19",
+      "language_id": "Bahasa Jawa",
+      "language_en": "Javanese language",
+      "script_id": "Aksara Jawa & Latin",
+      "script_en": "Javanese & Latin script",
+      "form_id": "Tembang Dhandhanggula",
+      "form_en": "Dhandhanggula meter",
+      "extent_id": "7 pada (bait)",
+      "extent_en": "7 stanzas",
+      "summary_id": "Karya piwulang pendek namun sangat populer gubahan K.G.P.A.A. Mangkunegara IV dalam 7 bait tembang Dhandhanggula yang menggambarkan tiga teladan kesatria pewayangan—Patih Suwanda (Bambang Sumantri), Kumbakarna, dan Adipati Karna.",
+      "summary_en": "Didactic 7-stanza Dhandhanggula poem by Mangkunegara IV presenting three wayang exemplars of knightly duty and patriotism: Patih Suwanda, Kumbakarna, and Adipati Karna.",
+      "volume_summary_id": "",
+      "keywords": "tripama,suwanda,kumbakarna,karna,adipati karna,kesatria",
+      "followups": [
+        "Apa isi Serat Wedhatama?",
+        "Siapa pengarang Serat Wulangreh?"
+      ],
+      "holdings": [
+        {
+          "inst_id": 1,
+          "inst_slug": "khastara",
+          "code": "MN 0105 / OPAC-MN",
+          "note_id": "Tercatat pada himpunan naskah Mangkunegaran di Perpusnas",
+          "note_en": "Cataloged in Mangkunegaran holdings at Perpusnas",
+          "url": "https://khastara.perpusnas.go.id"
+        },
+        {
+          "inst_id": 2,
+          "inst_slug": "sonobudoyo",
+          "code": "SB 0224",
+          "note_id": "Naskah salinan piwulang Mangkunegaran di ruang baca museum",
+          "note_en": "Mangkunegaran didactic copy in museum reading room",
+          "url": "https://sonobudoyo.jogjaprov.go.id"
+        },
+        {
+          "inst_id": 3,
+          "inst_slug": "sastra",
+          "code": "SO 1865 (Tripama)",
+          "note_id": "Teks alih aksara Latin 7 bait Dhandhanggula siap baca",
+          "note_en": "Open 7-stanza Dhandhanggula Latin text online",
+          "url": "https://www.sastra.org"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "slug": "serat-wulangsunu",
+      "title": "Serat Wulangsunu",
+      "alias": "(Piwulang Bakti Anak kepada Orang Tua — Pakubuwana IV)",
+      "author": "Sri Susuhunan Pakubuwana IV",
+      "era": "Awal Abad ke-19",
+      "language_id": "Bahasa Jawa",
+      "language_en": "Javanese language",
+      "script_id": "Aksara Jawa & Latin",
+      "script_en": "Javanese & Latin script",
+      "form_id": "Tembang macapat",
+      "form_en": "Macapat verse",
+      "extent_id": "1 jilid piwulang",
+      "extent_en": "1 didactic volume",
+      "summary_id": "Kitab ajaran moral gubahan Sri Susuhunan Pakubuwana IV yang ditujukan kepada anak-anak dan generasi muda agar berbakti kepada orang tua, menjaga kerukunan antar-saudara, serta tertib menjalankan ibadah.",
+      "summary_en": "Moral treatise by Susuhunan Pakubuwana IV addressed to youth, emphasizing devotion to parents, sibling harmony, and religious observance.",
+      "volume_summary_id": "",
+      "keywords": "wulangsunu,wulang sunu,bakti,orang tua",
+      "followups": [
+        "Carikan teks Serat Wulangreh di Sastra.org.",
+        "Jadwal baca di Sonobudoyo"
+      ],
+      "holdings": [
+        {
+          "inst_id": 1,
+          "inst_slug": "khastara",
+          "code": "NB 0091 / KBG",
+          "note_id": "Pindaian naskah wulang Surakarta di portal Khastara",
+          "note_en": "Digital scan of Surakarta wulang manuscript on Khastara",
+          "url": "https://khastara.perpusnas.go.id"
+        },
+        {
+          "inst_id": 2,
+          "inst_slug": "sonobudoyo",
+          "code": "PB A.115",
+          "note_id": "Naskah fisik himpunan wulang istana di ruang baca museum",
+          "note_en": "Physical court wulang manuscript in museum reading room",
+          "url": "https://sonobudoyo.jogjaprov.go.id"
+        },
+        {
+          "inst_id": 3,
+          "inst_slug": "sastra",
+          "code": "SO 0422 (Wulangsunu)",
+          "note_id": "Teks alih aksara Latin tersedia terbuka di Sastra.org",
+          "note_en": "Openly accessible Latin transliteration on Sastra.org",
+          "url": "https://www.sastra.org"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "slug": "serat-ambiya",
+      "title": "Serat Ambiya",
+      "alias": "(Serat Anbiya — Kisah Para Nabi dalam Tradisi Pegon & Carakan)",
+      "author": "Ulama & Pujangga Pesantren–Keraton Jawa",
+      "era": "Abad ke-18 s.d. ke-19",
+      "language_id": "Bahasa Jawa",
+      "language_en": "Javanese language",
+      "script_id": "Aksara Arab Pegon & Jawa",
+      "script_en": "Arabic Pegon & Javanese script",
+      "form_id": "Tembang macapat",
+      "form_en": "Macapat verse",
+      "extent_id": "Naskah tebal dluwang/Eropa",
+      "extent_en": "Dluwang/European paper codex",
+      "summary_id": "Karya sastra bernafaskan Islam-Jawa dalam bentuk tembang macapat (banyak ditulis dalam aksara Arab Pegon maupun Carakan) yang mengisahkan sejarah dan teladan para nabi sejak Nabi Adam hingga Nabi Muhammad SAW.",
+      "summary_en": "Islamic-Javanese macapat narrative (often written in Arabic Pegon or Carakan script) recounting stories of the prophets from Adam to Muhammad.",
+      "volume_summary_id": "",
+      "keywords": "ambiya,anbiya,para nabi,nabi,sb 25 488,l 16,sb 11,islam jawa,naskah pegon,aksara pegon,koleksi perpusnas",
+      "followups": [
+        "Apa isi Babad Diponegoro?",
+        "Jadwal baca di Sonobudoyo"
+      ],
+      "holdings": [
+        {
+          "inst_id": 1,
+          "inst_slug": "khastara",
+          "code": "A 114 / KBG 342",
+          "note_id": "Pindaian digital naskah Serat Ambiya Pegon di Khastara",
+          "note_en": "Digital scan of Pegon Serat Ambiya on Khastara",
+          "url": "https://khastara.perpusnas.go.id"
+        },
+        {
+          "inst_id": 2,
+          "inst_slug": "sonobudoyo",
+          "code": "SB 25 488 / L 16 (SB.11)",
+          "note_id": "Naskah fisik tersimpan di perpustakaan Museum Sonobudoyo",
+          "note_en": "Physical manuscript held at Museum Sonobudoyo library",
+          "url": "https://sonobudoyo.jogjaprov.go.id"
+        },
+        {
+          "inst_id": 3,
+          "inst_slug": "sastra",
+          "code": "SO 1890 (Ambiya)",
+          "note_id": "Teks alih aksara Latin Serat Ambiya tersedia daring",
+          "note_en": "Latin transliteration of Serat Ambiya available online",
+          "url": "https://www.sastra.org"
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "slug": "babad-kartasura",
+      "title": "Babad Kartasura",
+      "alias": "(Sejarah Keraton Kartasura & Perpindahan ke Surakarta)",
+      "author": "Pujangga Keraton Mataram / Surakarta",
+      "era": "Abad ke-18",
+      "language_id": "Bahasa Jawa",
+      "language_en": "Javanese language",
+      "script_id": "Aksara Jawa & Latin",
+      "script_en": "Javanese & Latin script",
+      "form_id": "Tembang macapat",
+      "form_en": "Macapat verse",
+      "extent_id": "1 jilid babad",
+      "extent_en": "1 chronicle volume",
+      "summary_id": "Rekaman sejarah periode Keraton Kartasura (1680–1745), mencakup suksesi Amangkurat hingga Pakubuwana II, peristiwa Geger Pacinan, hingga perpindahan pusat kerajaan ke desa Sala (Surakarta).",
+      "summary_en": "Historical chronicle of the Kartasura court (1680–1745), covering Mataram succession, the Geger Pacinan uprising, and the relocation of the capital to Surakarta.",
+      "volume_summary_id": "",
+      "keywords": "kartasura,amangkurat,pakubuwana ii,geger pacinan",
+      "followups": [
+        "Apa isi Babad Giyanti?",
+        "Jadwal baca di Sonobudoyo"
+      ],
+      "holdings": [
+        {
+          "inst_id": 1,
+          "inst_slug": "khastara",
+          "code": "KBG 0255 / Br. 118",
+          "note_id": "Pindaian digital & mikrofilm Babad Kartasura di Khastara",
+          "note_en": "Digital scan & microfilm of Babad Kartasura on Khastara",
+          "url": "https://khastara.perpusnas.go.id"
+        },
+        {
+          "inst_id": 2,
+          "inst_slug": "sonobudoyo",
+          "code": "S 34 (SK 112)",
+          "note_id": "Naskah fisik kelompok sejarah berkode S di Sonobudoyo",
+          "note_en": "Physical historical manuscript (code S) at Sonobudoyo",
+          "url": "https://sonobudoyo.jogjaprov.go.id"
+        },
+        {
+          "inst_id": 3,
+          "inst_slug": "sastra",
+          "code": "SO 1745 (Kartasura)",
+          "note_id": "Teks alih aksara Latin babad era Kartasura daring",
+          "note_en": "Online Latin transliteration of Kartasura-era babad",
+          "url": "https://www.sastra.org"
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "slug": "serat-cabolek",
+      "title": "Serat Cabolek",
+      "alias": "(Serat Cebolek — Dialog Kiai Ageng Mutamakin & Ketib Anom)",
+      "author": "R.Ng. Yasadipura I",
+      "era": "Abad ke-18",
+      "language_id": "Bahasa Jawa",
+      "language_en": "Javanese language",
+      "script_id": "Aksara Jawa & Latin",
+      "script_en": "Javanese & Latin script",
+      "form_id": "Tembang macapat",
+      "form_en": "Macapat verse",
+      "extent_id": "11 pupuh macapat",
+      "extent_en": "11 macapat cantos",
+      "summary_id": "Menggambarkan dialog dan perdebatan keagamaan antara Kiai Ageng Mutamakin dari desa Cebolek (Tuban) dan para ulama pesisir yang dipimpin Ketib Anom Kudus mengenai batas syariat dan hakikat (tasawuf Dewaruci) di hadapan pengadilan Keraton Kartasura.",
+      "summary_en": "Accounts of the theological debate between Kiai Ageng Mutamakin of Cebolek and ulama led by Ketib Anom Kudus regarding sharia and mystical wisdom before the Kartasura court.",
+      "volume_summary_id": "",
+      "keywords": "cabolek,cebolek,mutamakin,ketib anom,tasawuf,tuban,cara membaca naskah,akses digital,alih aksara",
+      "followups": [
+        "Apa isi Serat Dewaruci?",
+        "Carikan teks Serat Wulangreh di Sastra.org."
+      ],
+      "holdings": [
+        {
+          "inst_id": 1,
+          "inst_slug": "khastara",
+          "code": "KBG 0304 / Br. 201",
+          "note_id": "Pindaian naskah & edisi filologi Serat Cabolek di Khastara",
+          "note_en": "Digital scan & philological record of Serat Cabolek on Khastara",
+          "url": "https://khastara.perpusnas.go.id"
+        },
+        {
+          "inst_id": 2,
+          "inst_slug": "sonobudoyo",
+          "code": "SB 0118 / PB A.64",
+          "note_id": "Naskah fisik kelompok sastra suluk di ruang baca museum",
+          "note_en": "Physical suluk manuscript in museum reading room",
+          "url": "https://sonobudoyo.jogjaprov.go.id"
+        },
+        {
+          "inst_id": 3,
+          "inst_slug": "sastra",
+          "code": "SO 1792 (Cabolek)",
+          "note_id": "Teks alih aksara Latin Serat Cebolek tersedia di Sastra.org",
+          "note_en": "Latin transliteration of Serat Cebolek on Sastra.org",
+          "url": "https://www.sastra.org"
+        }
+      ]
+    }
+  ],
+  "reading_rooms": {
+    "sonobudoyo": {
+      "institution_id": 2,
+      "slug": "sonobudoyo",
+      "tab_label": "Museum Sonobudoyo",
+      "lead_id": "Berikut jadwal dan syarat Layanan Naskah Museum Sonobudoyo, diambil dari situs resmi museum.",
+      "lead_en": "Below are the reading room schedule and access rules for Museum Sonobudoyo, compiled from the official museum site.",
+      "status_id": "Buka hari ini, 08.00 – 15.30",
+      "status_en": "Open today, 08:00 – 15:30",
+      "hours": [
+        {
+          "day_id": "Senin – Kamis",
+          "day_en": "Monday – Thursday",
+          "time_id": "08.00 – 15.30 WIB",
+          "time_en": "08:00 – 15:30 WIB",
+          "is_today": true,
+          "is_closed": false
+        },
+        {
+          "day_id": "Jumat",
+          "day_en": "Friday",
+          "time_id": "08.00 – 14.00 WIB",
+          "time_en": "08:00 – 14:00 WIB",
+          "is_today": false,
+          "is_closed": false
+        },
+        {
+          "day_id": "Sabtu, Minggu, dan libur nasional",
+          "day_en": "Saturday, Sunday, & public holidays",
+          "time_id": "Tutup",
+          "time_en": "Closed",
+          "is_today": false,
+          "is_closed": true
+        }
+      ],
+      "rules_id": [
+        "Lapor ke pos keamanan depan, isi data diri dan keperluan kunjungan.",
+        "Naskah hanya dibaca di tempat, tidak bisa dipinjam pulang.",
+        "Versi digital dibaca lewat komputer di lantai 2.",
+        "Hindari memotret atau memindai. Minta salinan ke petugas."
+      ],
+      "rules_en": [
+        "Report to the front security desk and fill in visitor details and study purpose.",
+        "Manuscripts are for on-site reading only and cannot be borrowed home.",
+        "Digitized versions can be read on 2nd-floor computer terminals.",
+        "Do not photograph or scan manuscripts directly. Request copies from staff."
+      ],
+      "unit_name": "Perpustakaan Naskah, Museum Sonobudoyo Unit II",
+      "address": "Ndalem Condrokiranan, Yogyakarta · (0274) 373617",
+      "site_url": "https://sonobudoyo.jogjaprov.go.id",
+      "maps_url": "https://maps.google.com/?q=Museum+Sonobudoyo+Unit+2+Yogyakarta",
+      "footnote_id": "Jadwal dapat berubah saat libur atau acara khusus. Diperiksa dari sonobudoyo.jogjaprov.go.id",
+      "footnote_en": "Hours may change during holidays or special events. Verified from sonobudoyo.jogjaprov.go.id",
+      "followups": [
+        "Bandingkan dengan Perpusnas",
+        "Cara minta salinan naskah"
+      ]
+    },
+    "perpusnas": {
+      "institution_id": 1,
+      "slug": "perpusnas",
+      "tab_label": "Perpusnas, Lantai 9",
+      "lead_id": "Berikut jadwal dan syarat Layanan Koleksi Naskah Nusantara Perpustakaan Nasional RI (Lantai 9).",
+      "lead_en": "Below are the schedule and rules for the Nusantara Manuscript Service at the National Library of Indonesia (Floor 9).",
+      "status_id": "Buka hari ini, 08.00 – 16.00",
+      "status_en": "Open today, 08:00 – 16:00",
+      "hours": [
+        {
+          "day_id": "Senin – Kamis",
+          "day_en": "Monday – Thursday",
+          "time_id": "08.00 – 16.00 WIB",
+          "time_en": "08:00 – 16:00 WIB",
+          "is_today": true,
+          "is_closed": false
+        },
+        {
+          "day_id": "Jumat",
+          "day_en": "Friday",
+          "time_id": "08.00 – 16.30 WIB",
+          "time_en": "08:00 – 16:30 WIB",
+          "is_today": false,
+          "is_closed": false
+        },
+        {
+          "day_id": "Sabtu, Minggu, dan libur nasional",
+          "day_en": "Saturday, Sunday, & public holidays",
+          "time_id": "Tutup (Khastara Daring 24 Jam)",
+          "time_en": "Closed (Khastara online 24/7)",
+          "is_today": false,
+          "is_closed": true
+        }
+      ],
+      "rules_id": [
+        "Memiliki Kartu Anggota Perpusnas aktif dan mengisi buku kunjungan di meja layanan Lantai 9.",
+        "Naskah asli hanya dibaca di ruang khusus dengan sarung tangan dan pendampingan pustakawan.",
+        "Naskah yang sudah dialihmediakan wajib diakses melalui portal Khastara terlebih dahulu.",
+        "Permohonan salinan atau pemindaian halaman diajukan melalui formulir resmi layanan naskah."
+      ],
+      "rules_en": [
+        "Hold an active Perpusnas membership card and register at the 9th-floor service desk.",
+        "Original manuscripts are consulted in a supervised area using protective gloves.",
+        "Digitized manuscripts should be accessed first via Khastara terminals.",
+        "Page reproduction requests must be submitted via the official manuscript service form."
+      ],
+      "unit_name": "Layanan Koleksi Naskah Kuno, Gedung Perpusnas RI Lantai 9",
+      "address": "Jl. Medan Merdeka Selatan No. 11, Jakarta Pusat · (021) 3810757",
+      "site_url": "https://khastara.perpusnas.go.id",
+      "maps_url": "https://maps.google.com/?q=Perpustakaan+Nasional+RI+Medan+Merdeka+Selatan",
+      "footnote_id": "Pindaian digital tetap dapat diakses 24 jam melalui khastara.perpusnas.go.id",
+      "footnote_en": "Digital scans remain accessible 24/7 via khastara.perpusnas.go.id",
+      "followups": [
+        "Bagaimana cara membaca naskah digital di Khastara?",
+        "Apa isi Babad Diponegoro?"
+      ]
+    }
+  }
+}
