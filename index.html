@@ -2652,19 +2652,24 @@ a {
       <input type="file" id="photo-file-input" accept="image/jpeg,image/png,image/webp" hidden>
       <button type="button" class="btn-pick-file" id="btn-trigger-file" data-i18n="pickDevice">Pilih dari Perangkat</button>
       <div class="dropzone-hint" data-i18n="dropHint">Format JPG atau PNG, maksimal 10 MB per foto</div>
+      <div style="margin-top:8px;">
+        <button type="button" id="btn-load-sample-photo" style="background:none;border:none;color:var(--sogan);font-size:11.5px;font-weight:700;text-decoration:underline;cursor:pointer;">
+          Belum punya foto? Gunakan foto naskah contoh
+        </button>
+      </div>
     </div>
 
-    <div class="uploaded-file-card" id="uploaded-file-card">
+    <div class="uploaded-file-card" id="uploaded-file-card" hidden>
       <div class="uploaded-file-left">
         <img id="uploaded-thumb-img" class="uploaded-thumb" alt="Pratinjau foto naskah">
         <div style="min-width:0;">
-          <div class="uploaded-name" id="uploaded-file-name">foto_naskah_halaman-01.jpg</div>
-          <div class="uploaded-meta" id="uploaded-file-meta">2,4 MB · Siap dianalisis</div>
+          <div class="uploaded-name" id="uploaded-file-name"></div>
+          <div class="uploaded-meta" id="uploaded-file-meta"></div>
         </div>
       </div>
       <div class="uploaded-actions">
         <span style="color:var(--daun);font-weight:700;">✔</span>
-        <button type="button" class="btn-msg-action" id="btn-reset-sample-photo" title="Gunakan foto naskah contoh">🗑️</button>
+        <button type="button" class="btn-msg-action" id="btn-remove-uploaded-photo" title="Hapus berkas foto">🗑️</button>
       </div>
     </div>
 
@@ -2721,7 +2726,7 @@ a {
 
       <h2 class="voice-status-title" id="voice-modal-title" data-i18n="listening">Mendengarkan...</h2>
       <div class="voice-timer">
-        <span>●</span> <span id="voice-timer-text">00:06</span>
+        <span>●</span> <span id="voice-timer-text">00:00</span>
       </div>
 
       <div class="waveform-bars" aria-hidden="true">
@@ -2732,7 +2737,7 @@ a {
 
       <div class="transcript-box">
         <div class="transcript-label" data-i18n="liveTranscript">TRANSKRIP LANGSUNG</div>
-        <textarea id="voice-transcript-input" class="transcript-input" rows="2">Carikan naskah tentang pengobatan tradisional Jawa di Museum Sonobudoyo</textarea>
+        <textarea id="voice-transcript-input" class="transcript-input" rows="2" placeholder="Silakan ucapkan pertanyaan Anda ke mikrofon, atau ketik di sini..."></textarea>
       </div>
     </div>
 
@@ -4222,7 +4227,7 @@ const SCHEDULE_LOCATIONS = {
   }
 };
 
-const STORAGE_KEY = "naskara_sessions_clean_v2";
+const STORAGE_KEY = "naskara_sessions_clean_v3";
 const state = {
   lang: "id",
   sessions: [],
@@ -4230,11 +4235,11 @@ const state = {
   activeLocationTab: "sonobudoyo",
   activeExampleCat: "info",
   photoGoal: "judul",
-  uploadedPhotoDataUrl: SAMPLE_PHOTO,
-  uploadedPhotoName: "foto_naskah_halaman-01.jpg",
-  uploadedPhotoSize: "2,4 MB",
+  uploadedPhotoDataUrl: null,
+  uploadedPhotoName: "",
+  uploadedPhotoSize: "",
   contextMenuSessionId: null,
-  voiceTimerSec: 6,
+  voiceTimerSec: 0,
   voiceInterval: null,
   voicePaused: false
 };
@@ -4447,8 +4452,8 @@ function renderInfoManuscriptCard(m, msg) {
 
       <div class="bot-card">
         <h2 class="manuscript-heading">
-          ${escapeHtml(m.title)}
-          ${m.alias ? `<span class="manuscript-alias">${escapeHtml(m.alias)}</span>` : ""}
+          ${escapeHtml(msg.customTitle || m.title)}
+          ${(msg.customAlias || m.alias) ? `<span class="manuscript-alias">${escapeHtml(msg.customAlias || m.alias)}</span>` : ""}
         </h2>
         <p class="manuscript-summary">${escapeHtml(summary)}</p>
 
@@ -4685,6 +4690,157 @@ function renderOutCollectionCard(msg) {
   `;
 }
 
+function renderHelpCard() {
+  const isEn = state.lang === "en";
+  return `
+    <div class="msg-bot-block">
+      <div class="bot-header-line">
+        ${BOT_AVATAR_SVG}
+        <span class="bot-name">Naskara</span>
+        <span class="bot-type-chip info">📖 ${isEn ? "Reference Assistant" : "Panduan Layanan"}</span>
+      </div>
+
+      <div class="bot-card">
+        <h2 class="manuscript-heading">
+          ${isEn ? "How Naskara Can Help You" : "Layanan Asisten Referensi Naskara"}
+        </h2>
+        <p class="manuscript-summary">
+          ${isEn
+            ? "Sugeng rawuh! I am Naskara, a reference assistant connected to the verified manuscript databases of Khastara (Perpusnas RI), Museum Sonobudoyo Yogyakarta, and Sastra.org. Here are the things I can help you with:"
+            : "Sugeng rawuh! Saya Naskara, asisten referensi naskah kuno Nusantara yang terhubung ke basis data Khastara (Perpusnas RI), Museum Sonobudoyo Yogyakarta, dan Sastra.org. Berikut 4 hal utama yang bisa saya bantu:"}
+        </p>
+
+        <div class="schedule-two-col" style="margin-bottom:14px;">
+          <div class="schedule-subbox">
+            <div class="schedule-subbox-title">📖 ${isEn ? "1. Manuscript Info & Call Numbers" : "1. Ringkasan Isi & Kode Naskah"}</div>
+            <div style="font-size:12.5px;line-height:18px;color:var(--abu-tinta);">
+              ${isEn
+                ? "Summarize 20 curated Nusantara manuscripts along with official call numbers (KBG, NB, BR, SB, SK, PB, SO) across 3 institutions."
+                : "Menjelaskan isi ringkas, pengarang, aksara, dan nomor panggil resmi (KBG, NK, NB, SB, SK, PB, SO) untuk 20 naskah kuno Nusantara."}
+            </div>
+          </div>
+          <div class="schedule-subbox">
+            <div class="schedule-subbox-title">🕒 ${isEn ? "2. Reading Room Schedule & Rules" : "2. Jadwal & Syarat Ruang Baca"}</div>
+            <div style="font-size:12.5px;line-height:18px;color:var(--abu-tinta);">
+              ${isEn
+                ? "Check opening hours, visitor procedures, and address for Museum Sonobudoyo Unit II and Perpusnas RI Floor 9."
+                : "Mengecek jam buka layanan, prosedur masuk, syarat baca di tempat, dan lokasi Perpustakaan Naskah Museum Sonobudoyo & Perpusnas Lt. 9."}
+            </div>
+          </div>
+          <div class="schedule-subbox">
+            <div class="schedule-subbox-title">🌐 ${isEn ? "3. Digital Scans & Latin Texts" : "3. Akses Digital & Alih Aksara Latin"}</div>
+            <div style="font-size:12.5px;line-height:18px;color:var(--abu-tinta);">
+              ${isEn
+                ? "Direct links to digital manuscript scans on Khastara and canto-by-canto Latin transliterations on Sastra.org."
+                : "Menghubungkan langsung ke pindaian naskah digital di Khastara Perpusnas serta teks alih aksara Jawa/Pegon ke Latin di Sastra.org."}
+            </div>
+          </div>
+          <div class="schedule-subbox">
+            <div class="schedule-subbox-title">🖼️ ${isEn ? "4. Photo & Voice Search" : "4. Analisis Foto Naskah & Input Suara"}</div>
+            <div style="font-size:12.5px;line-height:18px;color:var(--abu-tinta);">
+              ${isEn
+                ? "Upload a manuscript page photo to identify its script/title or ask questions by voice in Indonesian, English, or Javanese."
+                : "Unggah foto lembaran naskah untuk mengenali judul/aksaranya, atau ajukan pertanyaan lewat suara (Indonesia, Inggris, Jawa)."}
+            </div>
+          </div>
+        </div>
+
+        <div class="bot-card-footnote">
+          <span>💡</span>
+          <span>${isEn ? "Click one of the buttons below to start exploring:" : "Klik salah satu topik di bawah ini untuk langsung mencoba:"}</span>
+        </div>
+      </div>
+
+      <div class="bot-bottom-bar">
+        <div class="followup-chips">
+          <button type="button" class="followup-chip" data-ask-query="Naskah apa saja yang bisa dicari di chatbot ini?">
+            <span>📚 ${isEn ? "View All 20 Manuscripts" : "Lihat Daftar 20 Naskah"}</span> <span>↗</span>
+          </button>
+          <button type="button" class="followup-chip" data-ask-query="Apa isi Serat Centhini dan di mana naskahnya disimpan?">
+            <span>Isi Serat Centhini</span> <span>↗</span>
+          </button>
+          <button type="button" class="followup-chip" data-ask-query="Kapan ruang baca naskah Museum Sonobudoyo buka?">
+            <span>Jadwal Ruang Baca Sonobudoyo</span> <span>↗</span>
+          </button>
+          <button type="button" class="followup-chip" data-ask-query="Apa isi Babad Diponegoro?">
+            <span>Babad Diponegoro</span> <span>↗</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderCatalogCard() {
+  const isEn = state.lang === "en";
+  const rowsHtml = MANUSCRIPTS.map((m, i) => {
+    const kh = (m.sources || []).find(s => s.key === "khastara");
+    const sb = (m.sources || []).find(s => s.key === "sonobudoyo");
+    const so = (m.sources || []).find(s => s.key === "sastra");
+    return `
+      <tr>
+        <td style="font-weight:700;color:var(--abu-tinta);width:32px;">${i + 1}</td>
+        <td>
+          <div class="src-cell-title">${escapeHtml(m.title)}</div>
+          <div class="src-cell-sub">${escapeHtml(m.alias || m.era || "")}</div>
+        </td>
+        <td>
+          <div style="display:flex;flex-wrap:wrap;gap:4px;">
+            ${kh ? `<span class="attr-chip" style="padding:2px 7px;font-size:11px;border-color:#BFD3DF;background:var(--nila-soft);color:var(--nila);">Khastara: ${escapeHtml(kh.code)}</span>` : ""}
+            ${sb ? `<span class="attr-chip" style="padding:2px 7px;font-size:11px;border-color:#E7C2B7;background:var(--kesumba-soft);color:var(--kesumba);">Sonobudoyo: ${escapeHtml(sb.code)}</span>` : ""}
+            ${so ? `<span class="attr-chip" style="padding:2px 7px;font-size:11px;border-color:#C2D4BA;background:var(--daun-soft);color:var(--daun);">Sastra: ${escapeHtml(so.code)}</span>` : ""}
+          </div>
+        </td>
+        <td style="text-align:right;">
+          <button type="button" class="followup-chip" data-ask-query="Apa isi ${escapeHtml(m.title)}?" style="white-space:nowrap;">
+            <span>${isEn ? "View Info" : "Lihat Detail"}</span> <span>↗</span>
+          </button>
+        </td>
+      </tr>
+    `;
+  }).join("");
+
+  return `
+    <div class="msg-bot-block">
+      <div class="bot-header-line">
+        ${BOT_AVATAR_SVG}
+        <span class="bot-name">Naskara</span>
+        <span class="bot-type-chip info">📚 ${isEn ? "20 Verified Manuscripts" : "Daftar Koleksi Naskah"}</span>
+      </div>
+
+      <div class="bot-card">
+        <h2 class="manuscript-heading">
+          ${isEn ? "20 Nusantara Ancient Manuscripts in Naskara Database" : "Daftar 20 Naskah Kuno Nusantara di Database Naskara"}
+        </h2>
+        <p class="manuscript-summary">
+          ${isEn
+            ? "Here are the 20 curated Javanese and Nusantara manuscripts indexed across Khastara Perpusnas RI, Museum Sonobudoyo Yogyakarta, and Sastra.org. Click 'View Info' on any row to see its full summary, attributes, and direct source links:"
+            : "Berikut adalah 20 koleksi naskah kuno Nusantara terkurasi yang terhubung dengan kode panggil resmi di Khastara Perpusnas RI, Museum Sonobudoyo Yogyakarta, dan Sastra.org. Klik tombol 'Lihat Detail' pada naskah mana pun untuk membuka ringkasan isi dan tautan bacaannya:"}
+        </p>
+
+        <div class="sources-table-wrap">
+          <table class="sources-table">
+            <thead>
+              <tr>
+                <th>NO</th>
+                <th>${isEn ? "MANUSCRIPT TITLE" : "JUDUL NASKAH"}</th>
+                <th>${isEn ? "CALL NUMBERS (3 INSTITUTIONS)" : "KODE NASKAH DI 3 INSTITUSI"}</th>
+                <th style="text-align:right;">${isEn ? "ACTION" : "DETAIL"}</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        </div>
+
+        <div class="bot-card-footnote">
+          <span>ⓘ</span>
+          <span>${escapeHtml(t("footnoteInfo"))}</span>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
 function renderMainView(scrollToBottom = true) {
   const session = getActiveSession();
   const welcomeEl = document.getElementById("welcome-screen");
@@ -4725,6 +4881,10 @@ function renderMainView(scrollToBottom = true) {
             <div>${escapeHtml(msg.text)}</div>
           </div>
         </div>`;
+    } else if (msg.type === "help") {
+      html += renderHelpCard();
+    } else if (msg.type === "catalog") {
+      html += renderCatalogCard();
     } else if (msg.type === "schedule") {
       html += renderScheduleCard(msg, idx);
     } else if (msg.type === "out") {
@@ -4744,15 +4904,26 @@ function renderMainView(scrollToBottom = true) {
 }
 
 function classifyAndMatchQuery(rawText) {
-  const q = rawText.toLowerCase().trim();
+  const q = String(rawText || "").toLowerCase().replace(/[?!.,;:]/g, " ").replace(/\s+/g, " ").trim();
 
-  if (/(laskar pelangi|andrea hirata|harry potter|bumi manusia|pramoedya|novel modern|resep masakan|harga tiket pesawat|cuaca|coding|python|sepak bola|doi jurnal|uji kimia)/i.test(q)) {
+  if (/(laskar pelangi|andrea hirata|harry potter|bumi manusia|pramoedya|novel modern|resep masakan modern|harga tiket pesawat|cuaca hari ini|coding|python|javascript|sepak bola|timnas|doi jurnal|uji kimia|mobil|motor|politik modern)/i.test(q)) {
     return { type: "out", rejectedQuery: rawText };
   }
 
-  if (/(jadwal|jam buka|buka jam|kapan.*buka|ruang baca|syarat|ketentuan|aturan baca|lokasi museum|bandingkan dengan perpusnas|lantai 9|minta salinan)/i.test(q) &&
-      !/(serat|babad|kakawin|suluk)/i.test(q)) {
-    const wantsPerpus = /(perpusnas|lantai 9|merdeka selatan|bandingkan)/i.test(q);
+  if (/(naskah apa aja|naskah apa saja|ada naskah apa|daftar naskah|koleksi naskah|semua naskah|naskah yang ada|naskah yang bisa dicari|cari naskah apa|koleksi apa aja|koleksi apa saja|list manuscript|what manuscripts|available manuscripts|berapa naskah|20 naskah)/i.test(q)) {
+    return { type: "catalog" };
+  }
+
+  if (
+    /^(halo|hai|hi|hello|sugeng|selamat pagi|selamat siang|selamat sore|selamat malam|assalamualaikum|permisi|tes|test|ping)$/i.test(q) ||
+    /(apa yang bisa kamu bantu|bisa bantu apa|kamu bisa apa|apa fungsi|siapa kamu|apa itu naskara|cara pakai|cara menggunakan|bantuan|help|what can you do|how can you help)/i.test(q)
+  ) {
+    return { type: "help" };
+  }
+
+  if (/(jadwal|jam buka|buka jam|kapan.*buka|ruang baca|syarat|ketentuan|aturan baca|lokasi museum|alamat museum|bandingkan dengan perpusnas|lantai 9|minta salinan|prosedur kunjungan|jam layanan)/i.test(q) &&
+      !/(centhini|diponegoro|wulangreh|wedhatama|tanah jawi|nagarakretagama|sutasoma|ajisaka|kalatidha|tripama|dewaruci|ambiya|cabolek|giyanti|kartasura)/i.test(q)) {
+    const wantsPerpus = /(perpusnas|lantai 9|merdeka selatan|bandingkan|jakarta)/i.test(q);
     return {
       type: "schedule",
       locKey: wantsPerpus ? "perpusnas" : "sonobudoyo"
@@ -4767,15 +4938,55 @@ function classifyAndMatchQuery(rawText) {
     };
   }
 
+  if (/(cara membaca naskah digital|baca naskah digital|cara buka khastara|akses digital di khastara|unduh naskah di khastara|flipbook khastara)/i.test(q)) {
+    return {
+      type: "info",
+      manuscriptId: "serat-centhini",
+      customTitle: "Panduan Akses Naskah Digital di Khastara",
+      customAlias: "(Khasanah Pustaka Nusantara — Perpusnas RI)",
+      customSummary: "Portal Khastara (khastara.perpusnas.go.id) menyediakan pindaian digital resolusi tinggi untuk naskah kuno koleksi Perpustakaan Nasional RI. Pemustaka dapat menelusuri judul atau nomor panggil (mis. NK 0127 untuk Serat Centhini, KBG 282 untuk Babad Diponegoro, atau NB 9 untuk Nagarakretagama), lalu membacanya secara daring melalui penampil Flipbook tanpa dipungut biaya."
+    };
+  }
+
+  if (/(alih aksara jawa|transliterasi latin|cara baca aksara jawa|aksara jawa ke latin)/i.test(q) && !/(wulangreh|wedhatama|centhini|diponegoro)/i.test(q)) {
+    return {
+      type: "info",
+      manuscriptId: "serat-wulangreh",
+      customTitle: "Layanan Teks & Alih Aksara Jawa ke Latin",
+      customAlias: "(Korpus Digital Yayasan Sastra Lestari — Sastra.org)",
+      customSummary: "Yayasan Sastra Lestari (sastra.org) menyediakan ribuan halaman teks alih aksara (transliterasi) dari huruf Jawa Carakan dan Arab Pegon ke huruf Latin yang disusun per pupuh tembang. Contoh naskah populer yang teks Latinnya dapat dibaca langsung secara penuh adalah Serat Wulangreh (SO 0419), Serat Centhini (SO 1814), Serat Wedhatama (SO 1857), dan Babad Tanah Jawi (SO 1788)."
+    };
+  }
+
+  const stopWords = ["apa", "isi", "dan", "yang", "bisa", "dari", "untuk", "dalam", "pada", "mana", "siapa", "kapan", "gimana", "bagaimana", "tolong", "carikan", "tampilkan", "naskah", "tentang", "koleksi"];
+  const tokens = q.split(" ").filter(w => w.length >= 3 && !stopWords.includes(w));
+
   let best = null;
   let bestScore = 0;
 
   MANUSCRIPTS.forEach(m => {
     let score = 0;
-    if (q.includes(m.title.toLowerCase())) score += 8;
-    m.keywords.forEach(kw => {
-      if (q.includes(kw.toLowerCase())) score += 3;
+    const titleLow = m.title.toLowerCase();
+    const aliasLow = String(m.alias || "").toLowerCase();
+    const authorLow = String(m.author || "").toLowerCase();
+    const sumLow = String(m.summary || "").toLowerCase();
+    const attrsLow = (m.attributes || []).join(" ").toLowerCase();
+
+    if (q.includes(titleLow)) score += 15;
+    (m.keywords || []).forEach(kw => {
+      if (kw && q.includes(kw.toLowerCase())) score += 6;
     });
+    (m.sources || []).forEach(src => {
+      if (src.code && q.includes(src.code.toLowerCase())) score += 10;
+    });
+    tokens.forEach(tk => {
+      if (titleLow.includes(tk)) score += 5;
+      if (aliasLow.includes(tk)) score += 4;
+      if (authorLow.includes(tk)) score += 4;
+      if (attrsLow.includes(tk)) score += 3;
+      if (sumLow.includes(tk)) score += 2;
+    });
+
     if (score > bestScore) {
       bestScore = score;
       best = m;
@@ -4786,11 +4997,26 @@ function classifyAndMatchQuery(rawText) {
     return { type: "info", manuscriptId: best.id };
   }
 
-  if (/(pengobatan|obat|jamu|kuliner|makanan)/i.test(q)) {
+  if (/(pegon|arab pegon)/i.test(q)) {
+    return { type: "info", manuscriptId: "serat-ambiya" };
+  }
+  if (/(lontar|jawa kuno|majapahit|kakawin)/i.test(q)) {
+    return { type: "info", manuscriptId: "kakawin-nagarakretagama" };
+  }
+  if (/(pengobatan|obat|jamu|kuliner|makanan|ensiklopedi)/i.test(q)) {
     return { type: "info", manuscriptId: "serat-centhini" };
   }
-  if (/(daftar|koleksi|semua naskah|naskah apa saja)/i.test(q)) {
-    return { type: "info", manuscriptId: "serat-centhini" };
+  if (/(moral|etika|piwulang|ajaran|nasihat)/i.test(q)) {
+    return { type: "info", manuscriptId: "serat-wulangreh" };
+  }
+  if (/(sejarah|babad|silsilah|raja|mataram)/i.test(q)) {
+    return { type: "info", manuscriptId: "babad-tanah-jawi" };
+  }
+  if (/(tasawuf|mistik|suluk|spiritual)/i.test(q)) {
+    return { type: "info", manuscriptId: "serat-dewaruci" };
+  }
+  if (/(khastara|perpusnas|sonobudoyo|sastra)/i.test(q)) {
+    return { type: "catalog" };
   }
 
   return { type: "out", rejectedQuery: rawText };
@@ -4923,11 +5149,21 @@ function closeAllPopups() {
   clearInterval(state.voiceInterval);
 }
 
-function openPhotoModal() {
-  closeAllPopups();
+function updateUploadedFileCardUI() {
+  const cardEl = document.getElementById("uploaded-file-card");
+  if (!state.uploadedPhotoDataUrl || !state.uploadedPhotoName) {
+    cardEl.hidden = true;
+    return;
+  }
   document.getElementById("uploaded-thumb-img").src = state.uploadedPhotoDataUrl;
   document.getElementById("uploaded-file-name").textContent = state.uploadedPhotoName;
   document.getElementById("uploaded-file-meta").textContent = `${state.uploadedPhotoSize} · Siap dianalisis`;
+  cardEl.hidden = false;
+}
+
+function openPhotoModal() {
+  closeAllPopups();
+  updateUploadedFileCardUI();
   document.getElementById("modal-photo").hidden = false;
   document.getElementById("btn-open-photo").classList.add("active");
 }
@@ -4938,9 +5174,10 @@ function openVoiceModal() {
   const btn = document.getElementById("btn-open-voice");
   btn.classList.add("active", "recording");
 
-  state.voiceTimerSec = 6;
+  state.voiceTimerSec = 0;
   state.voicePaused = false;
-  document.getElementById("voice-timer-text").textContent = "00:06";
+  document.getElementById("voice-timer-text").textContent = "00:00";
+  document.getElementById("voice-transcript-input").value = "";
 
   clearInterval(state.voiceInterval);
   state.voiceInterval = setInterval(() => {
@@ -5211,10 +5448,8 @@ document.addEventListener("DOMContentLoaded", () => {
     reader.onload = () => {
       state.uploadedPhotoDataUrl = reader.result;
       state.uploadedPhotoName = file.name;
-      state.uploadedPhotoSize = (file.size / (1024 * 1024)).toFixed(1).replace(".", ",") + " MB";
-      document.getElementById("uploaded-thumb-img").src = state.uploadedPhotoDataUrl;
-      document.getElementById("uploaded-file-name").textContent = state.uploadedPhotoName;
-      document.getElementById("uploaded-file-meta").textContent = `${state.uploadedPhotoSize} · Siap dianalisis`;
+      state.uploadedPhotoSize = Math.max(0.1, (file.size / (1024 * 1024))).toFixed(1).replace(".", ",") + " MB";
+      updateUploadedFileCardUI();
     };
     reader.readAsDataURL(file);
   }
@@ -5239,14 +5474,21 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  document.getElementById("btn-reset-sample-photo").addEventListener("click", () => {
+  document.getElementById("btn-load-sample-photo").addEventListener("click", () => {
     state.uploadedPhotoDataUrl = SAMPLE_PHOTO;
     state.uploadedPhotoName = "foto_naskah_halaman-01.jpg";
     state.uploadedPhotoSize = "2,4 MB";
-    document.getElementById("uploaded-thumb-img").src = state.uploadedPhotoDataUrl;
-    document.getElementById("uploaded-file-name").textContent = state.uploadedPhotoName;
-    document.getElementById("uploaded-file-meta").textContent = "2,4 MB · Siap dianalisis";
-    showToast("Menggunakan foto naskah Pegon contoh");
+    updateUploadedFileCardUI();
+    showToast("Foto naskah contoh berhasil dimuat");
+  });
+
+  document.getElementById("btn-remove-uploaded-photo").addEventListener("click", () => {
+    state.uploadedPhotoDataUrl = null;
+    state.uploadedPhotoName = "";
+    state.uploadedPhotoSize = "";
+    fileInput.value = "";
+    updateUploadedFileCardUI();
+    showToast("Berkas foto dihapus");
   });
 
   document.getElementById("photo-goal-options").addEventListener("click", (ev) => {
@@ -5261,6 +5503,10 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   document.getElementById("btn-analyze-photo").addEventListener("click", () => {
+    if (!state.uploadedPhotoDataUrl || !state.uploadedPhotoName) {
+      showToast("Silakan pilih foto naskah dari perangkat terlebih dahulu");
+      return;
+    }
     const goalLabels = {
       judul: "Kenali judul naskah dari foto ini",
       aksara: "Baca dan identifikasi aksara pada foto naskah ini",
@@ -5269,6 +5515,13 @@ document.addEventListener("DOMContentLoaded", () => {
     const promptText = `${goalLabels[state.photoGoal] || goalLabels.judul} (${state.uploadedPhotoName})`;
     const photoUrl = state.uploadedPhotoDataUrl;
     const photoName = state.uploadedPhotoName;
+    const photoGoal = state.photoGoal;
+
+    // Bersihkan pilihan foto setelah dikirim agar pop-up kembali kosong berikutnya
+    state.uploadedPhotoDataUrl = null;
+    state.uploadedPhotoName = "";
+    state.uploadedPhotoSize = "";
+    fileInput.value = "";
     closeAllPopups();
 
     submitUserQuestion(
@@ -5276,12 +5529,7 @@ document.addEventListener("DOMContentLoaded", () => {
       {
         photoUrl: photoUrl,
         photoName: photoName,
-        photoGoalText: goalLabels[state.photoGoal]
-      },
-      {
-        type: "info",
-        manuscriptId: "babad-diponegoro",
-        customSummary: `Hasil pencocokan visual untuk berkas "${photoName}": Lembaran ini menampilkan ciri khas naskah beraksara Arab Pegon berbahasa Jawa di atas kertas dluwang/Eropa yang sangat identik dengan korpus Babad Diponegoro (Perpusnas KBG 282) serta naskah Pegon koleksi Museum Sonobudoyo.`
+        photoGoalText: photoGoal
       }
     );
   });

@@ -213,23 +213,35 @@ function loadCorpusFromDatabase(?PDO $pdo): array
 function classifyQueryAgainstDatabase(string $rawText, array $corpus): array
 {
     $q = mb_strtolower(trim($rawText), 'UTF-8');
+    $q = trim((string) preg_replace('/\s+/', ' ', (string) preg_replace('/[?!.,;:]/u', ' ', $q)));
 
     // 1. Cek kueri di luar koleksi naskah kuno Nusantara (4C)
-    if (preg_match('/(laskar pelangi|andrea hirata|harry potter|bumi manusia|pramoedya|novel modern|resep masakan|harga tiket pesawat|cuaca|coding|python|sepak bola|doi jurnal|uji kimia)/iu', $q)) {
+    if (preg_match('/(laskar pelangi|andrea hirata|harry potter|bumi manusia|pramoedya|novel modern|resep masakan modern|harga tiket pesawat|cuaca hari ini|coding|python|javascript|sepak bola|timnas|doi jurnal|uji kimia|mobil|motor|politik modern)/iu', $q)) {
         return ['type' => 'out', 'rejectedQuery' => $rawText];
     }
 
-    // 2. Cek kueri Jadwal & Syarat Ruang Baca (4B)
-    if (preg_match('/(jadwal|jam buka|buka jam|kapan.*buka|ruang baca|syarat|ketentuan|aturan baca|lokasi museum|bandingkan dengan perpusnas|lantai 9|minta salinan)/iu', $q)
-        && !preg_match('/(serat|babad|kakawin|suluk)/iu', $q)) {
-        $wantsPerpus = (bool) preg_match('/(perpusnas|lantai 9|merdeka selatan|bandingkan)/iu', $q);
+    // 2. Cek pertanyaan tentang daftar naskah / koleksi apa saja yang tersedia di database
+    if (preg_match('/(naskah apa aja|naskah apa saja|ada naskah apa|daftar naskah|koleksi naskah|semua naskah|naskah yang ada|naskah yang bisa dicari|cari naskah apa|koleksi apa aja|koleksi apa saja|list manuscript|what manuscripts|available manuscripts|berapa naskah|20 naskah)/iu', $q)) {
+        return ['type' => 'catalog'];
+    }
+
+    // 3. Cek sapaan / bantuan / kemampuan bot ("apa yang bisa kamu bantu?", "halo", dll.)
+    if (preg_match('/^(halo|hai|hi|hello|sugeng|selamat pagi|selamat siang|selamat sore|selamat malam|assalamualaikum|permisi|tes|test|ping)$/iu', $q)
+        || preg_match('/(apa yang bisa kamu bantu|bisa bantu apa|kamu bisa apa|apa fungsi|siapa kamu|apa itu naskara|cara pakai|cara menggunakan|bantuan|help|what can you do|how can you help)/iu', $q)) {
+        return ['type' => 'help'];
+    }
+
+    // 4. Cek kueri Jadwal & Syarat Ruang Baca (4B)
+    if (preg_match('/(jadwal|jam buka|buka jam|kapan.*buka|ruang baca|syarat|ketentuan|aturan baca|lokasi museum|alamat museum|bandingkan dengan perpusnas|lantai 9|minta salinan|prosedur kunjungan|jam layanan)/iu', $q)
+        && !preg_match('/(centhini|diponegoro|wulangreh|wedhatama|tanah jawi|nagarakretagama|sutasoma|ajisaka|kalatidha|tripama|dewaruci|ambiya|cabolek|giyanti|kartasura)/iu', $q)) {
+        $wantsPerpus = (bool) preg_match('/(perpusnas|lantai 9|merdeka selatan|bandingkan|jakarta)/iu', $q);
         return [
             'type' => 'schedule',
             'locKey' => $wantsPerpus ? 'perpusnas' : 'sonobudoyo',
         ];
     }
 
-    // 3. Cek permintaan khusus ringkasan per jilid Serat Centhini
+    // 5. Cek permintaan khusus ringkasan per jilid Serat Centhini
     if (preg_match('/ringkasan per jilid/iu', $q)) {
         foreach ($corpus['manuscripts'] as $m) {
             if ($m['id'] === 'serat-centhini') {
@@ -242,26 +254,64 @@ function classifyQueryAgainstDatabase(string $rawText, array $corpus): array
         }
     }
 
-    // 4. Skor kecocokan terhadap 20 naskah & kode panggil 3 institusi di database (4A)
+    // 6. Cek panduan akses digital Khastara atau alih aksara Sastra.org
+    if (preg_match('/(cara membaca naskah digital|baca naskah digital|cara buka khastara|akses digital di khastara|unduh naskah di khastara|flipbook khastara)/iu', $q)) {
+        return [
+            'type' => 'info',
+            'manuscriptId' => 'serat-centhini',
+            'customTitle' => 'Panduan Akses Naskah Digital di Khastara',
+            'customAlias' => '(Khasanah Pustaka Nusantara — Perpusnas RI)',
+            'customSummary' => 'Portal Khastara (khastara.perpusnas.go.id) menyediakan pindaian digital resolusi tinggi untuk naskah kuno koleksi Perpustakaan Nasional RI. Pemustaka dapat menelusuri judul atau nomor panggil (mis. NK 0127 untuk Serat Centhini, KBG 282 untuk Babad Diponegoro, atau NB 9 untuk Nagarakretagama), lalu membacanya secara daring melalui penampil Flipbook tanpa dipungut biaya.',
+        ];
+    }
+
+    if (preg_match('/(alih aksara jawa|transliterasi latin|cara baca aksara jawa|aksara jawa ke latin)/iu', $q)
+        && !preg_match('/(wulangreh|wedhatama|centhini|diponegoro)/iu', $q)) {
+        return [
+            'type' => 'info',
+            'manuscriptId' => 'serat-wulangreh',
+            'customTitle' => 'Layanan Teks & Alih Aksara Jawa ke Latin',
+            'customAlias' => '(Korpus Digital Yayasan Sastra Lestari — Sastra.org)',
+            'customSummary' => 'Yayasan Sastra Lestari (sastra.org) menyediakan ribuan halaman teks alih aksara (transliterasi) dari huruf Jawa Carakan dan Arab Pegon ke huruf Latin yang disusun per pupuh tembang. Contoh naskah populer yang teks Latinnya dapat dibaca langsung secara penuh adalah Serat Wulangreh (SO 0419), Serat Centhini (SO 1814), Serat Wedhatama (SO 1857), dan Babad Tanah Jawi (SO 1788).',
+        ];
+    }
+
+    // 7. Skor kecocokan terhadap 20 naskah & kode panggil 3 institusi di database (4A)
+    $stopWords = ['apa', 'isi', 'dan', 'yang', 'bisa', 'dari', 'untuk', 'dalam', 'pada', 'mana', 'siapa', 'kapan', 'gimana', 'bagaimana', 'tolong', 'carikan', 'tampilkan', 'naskah', 'tentang', 'koleksi'];
+    $tokens = array_filter(explode(' ', $q), static fn ($w) => mb_strlen($w, 'UTF-8') >= 3 && !in_array($w, $stopWords, true));
+
     $best = null;
     $bestScore = 0;
 
     foreach ($corpus['manuscripts'] as $m) {
         $score = 0;
-        if (str_contains($q, mb_strtolower($m['title'], 'UTF-8'))) {
-            $score += 10;
+        $titleLow = mb_strtolower($m['title'], 'UTF-8');
+        $aliasLow = mb_strtolower((string) ($m['alias'] ?? ''), 'UTF-8');
+        $authorLow = mb_strtolower((string) ($m['author'] ?? ''), 'UTF-8');
+        $sumLow = mb_strtolower((string) ($m['summary'] ?? ''), 'UTF-8');
+        $attrsLow = mb_strtolower(implode(' ', $m['attributes'] ?? []), 'UTF-8');
+
+        if (str_contains($q, $titleLow)) {
+            $score += 15;
         }
         foreach ($m['keywords'] as $kw) {
             $kwLow = mb_strtolower($kw, 'UTF-8');
             if ($kwLow !== '' && str_contains($q, $kwLow)) {
-                $score += 4;
+                $score += 6;
             }
         }
         foreach ($m['sources'] as $src) {
             $codeLow = mb_strtolower($src['code'], 'UTF-8');
             if ($codeLow !== '' && str_contains($q, $codeLow)) {
-                $score += 8;
+                $score += 10;
             }
+        }
+        foreach ($tokens as $tk) {
+            if (str_contains($titleLow, $tk)) $score += 5;
+            if (str_contains($aliasLow, $tk)) $score += 4;
+            if (str_contains($authorLow, $tk)) $score += 4;
+            if (str_contains($attrsLow, $tk)) $score += 3;
+            if (str_contains($sumLow, $tk)) $score += 2;
         }
         if ($score > $bestScore) {
             $bestScore = $score;
@@ -273,8 +323,26 @@ function classifyQueryAgainstDatabase(string $rawText, array $corpus): array
         return ['type' => 'info', 'manuscriptId' => $best['id']];
     }
 
-    if (preg_match('/(pengobatan|obat|jamu|kuliner|makanan)/iu', $q)) {
+    if (preg_match('/(pegon|arab pegon)/iu', $q)) {
+        return ['type' => 'info', 'manuscriptId' => 'serat-ambiya'];
+    }
+    if (preg_match('/(lontar|jawa kuno|majapahit|kakawin)/iu', $q)) {
+        return ['type' => 'info', 'manuscriptId' => 'kakawin-nagarakretagama'];
+    }
+    if (preg_match('/(pengobatan|obat|jamu|kuliner|makanan|ensiklopedi)/iu', $q)) {
         return ['type' => 'info', 'manuscriptId' => 'serat-centhini'];
+    }
+    if (preg_match('/(moral|etika|piwulang|ajaran|nasihat)/iu', $q)) {
+        return ['type' => 'info', 'manuscriptId' => 'serat-wulangreh'];
+    }
+    if (preg_match('/(sejarah|babad|silsilah|raja|mataram)/iu', $q)) {
+        return ['type' => 'info', 'manuscriptId' => 'babad-tanah-jawi'];
+    }
+    if (preg_match('/(tasawuf|mistik|suluk|spiritual)/iu', $q)) {
+        return ['type' => 'info', 'manuscriptId' => 'serat-dewaruci'];
+    }
+    if (preg_match('/(khastara|perpusnas|sonobudoyo|sastra)/iu', $q)) {
+        return ['type' => 'catalog'];
     }
 
     return ['type' => 'out', 'rejectedQuery' => $rawText];
