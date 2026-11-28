@@ -214,6 +214,11 @@ function normalizeTyposPhp(string $text): string
 {
     $low = mb_strtolower($text, 'UTF-8');
     $map = [
+        '/\bmenccari\b/u' => 'mencari',
+        '/\bmencarii\b/u' => 'mencari',
+        '/\bnyari\b/u' => 'mencari',
+        '/\bbantuu+\b/u' => 'bantu',
+        '/\bnaskahh+\b/u' => 'naskah',
         '/\bbabat\b/u' => 'babad',
         '/\bcentini\b/u' => 'centhini',
         '/\bcantini\b/u' => 'centhini',
@@ -229,10 +234,49 @@ function normalizeTyposPhp(string $text): string
         '/\bnagarakertagama\b/u' => 'nagarakretagama',
         '/\bdiponogoro\b/u' => 'diponegoro',
         '/\bdipanagara\b/u' => 'diponegoro',
+        '/\branggawarsito\b/u' => 'ranggawarsita',
+        '/\bronggowarsito\b/u' => 'ranggawarsita',
+        '/\bronggowarsita\b/u' => 'ranggawarsita',
+        '/\bpakubuwono\b/u' => 'pakubuwana',
+        '/\bmangkunegoro\b/u' => 'mangkunegara',
         '/\bkastara\b/u' => 'khastara',
         '/\bsono\s+budoyo\b/u' => 'sonobudoyo',
     ];
     return (string) preg_replace(array_keys($map), array_values($map), $low);
+}
+
+function buildTailoredHelpAnswerPhp(string $rawQuery, string $lang = 'id'): array
+{
+    $q = normalizeTyposPhp($rawQuery);
+    $isEn = $lang === 'en';
+
+    if (preg_match('/(terima kasih|makasih|matur nuwun|thanks|thank you)/iu', $q)) {
+        return [
+            'type' => 'help',
+            'customTitle' => $isEn ? "You're Welcome! Happy to Help Your Research" : 'Sama-sama! Senang Bisa Membantu Penelusuran Anda',
+            'customLead' => $isEn
+                ? 'Matur nuwun! Feel free to ask anytime if you would like to look up another Nusantara manuscript, check official call numbers across Khastara Perpusnas RI, Museum Sonobudoyo, and Sastra.org, or check reading room schedules.'
+                : 'Matur nuwun kembali! Silakan tanyakan kapan saja bila Anda ingin menelusuri naskah kuno Nusantara lainnya, mengecek nomor panggil di Khastara Perpusnas RI, Museum Sonobudoyo, dan Sastra.org, atau melihat jadwal ruang baca fisik.',
+        ];
+    }
+
+    if (preg_match('/(cari|mencari|carikan|telusur|temukan|referensi|skripsi|tugas|riset|penelitian|rekomendasi|saran|mulai|bingung)/iu', $q)) {
+        return [
+            'type' => 'help',
+            'customTitle' => $isEn ? "Sure! Let's Find the Right Nusantara Manuscript" : 'Tentu! Mari Kita Telusuri Naskah Kuno Nusantara',
+            'customLead' => $isEn
+                ? "I would be glad to help you search across our 20 curated Nusantara manuscripts from Khastara (Perpusnas RI), Museum Sonobudoyo Yogyakarta, and Sastra.org. You can tell me:\n1. A specific manuscript title or figure (e.g., Babad Diponegoro, Serat Centhini, Serat Wulangreh),\n2. A topic or theme you need (e.g., history/babad, moral ethics & leadership, Sufism/mysticism, prophecies, or traditional medicine),\n3. An author's name or call number (e.g., R.Ng. Ranggawarsita, Pakubuwana IV, or NK 0127)."
+                : "Tentu, dengan senang hati! Saya siap membantu Anda mencari dan menelusuri 20 naskah kuno Nusantara terkurasi dari database Khastara (Perpusnas RI), Museum Sonobudoyo Yogyakarta, dan Sastra.org.\n\nUntuk memulai, Anda bisa langsung menyebutkan:\n1. Judul atau tokoh naskah (misalnya Babad Diponegoro, Serat Centhini, atau Serat Wulangreh),\n2. Topik atau tema yang dicari (misalnya sejarah & babad, ajaran moral/kepemimpinan, tasawuf, ramalan, atau pengobatan tradisional),\n3. Nama pujangga atau kode panggil naskah (misalnya R.Ng. Ranggawarsita, Pakubuwana IV, atau kode NK 0127).",
+        ];
+    }
+
+    return [
+        'type' => 'help',
+        'customTitle' => $isEn ? 'How Naskara Can Help You' : 'Layanan Asisten Referensi Naskara',
+        'customLead' => $isEn
+            ? 'Sugeng rawuh! I am Naskara, an AI reference assistant connected to the verified manuscript databases of Khastara (Perpusnas RI), Museum Sonobudoyo Yogyakarta, and Sastra.org. Here are the 4 main things I can help you with:'
+            : 'Sugeng rawuh! Saya Naskara, asisten AI referensi naskah kuno Nusantara yang terhubung ke basis data Khastara (Perpusnas RI), Museum Sonobudoyo Yogyakarta, dan Sastra.org. Berikut 4 hal utama yang bisa saya bantu:',
+    ];
 }
 
 function buildTailoredAnswerPhp(array $m, string $rawQuery, string $lang = 'id'): string
@@ -285,24 +329,23 @@ function classifyQueryAgainstDatabase(string $rawText, array $corpus, ?string $a
         return ['type' => 'catalog'];
     }
 
-    // 3. Cek sapaan / bantuan / kemampuan bot ("apa yang bisa kamu bantu?", "halo", dll.)
-    if (preg_match('/^(halo|hai|hi|hello|sugeng|sugeng rawuh|selamat pagi|selamat siang|selamat sore|selamat malam|assalamualaikum|permisi|tes|test|ping|terima kasih|makasih|matur nuwun|thanks|thank you|oke|ok|siap|mantap)$/iu', $q)
-        || preg_match('/(apa yang bisa kamu bantu|bisa bantu apa|kamu bisa apa|apa fungsi|siapa kamu|apa itu naskara|cara pakai|cara menggunakan|bantuan|help|what can you do|how can you help)/iu', $q)) {
-        return ['type' => 'help'];
-    }
-
-    // 4. Cek panduan akses digital Khastara atau alih aksara Sastra.org
-    if (preg_match('/(cara membaca naskah digital|baca naskah digital|cara buka khastara|akses digital di khastara|cara akses khastara|cara mencari di khastara|alih aksara jawa ke latin|cara baca di sastra)/iu', $q)) {
-        $isSastra = (bool) preg_match('/(sastra\.org|alih aksara|transliterasi|latin)/iu', $q);
+    // 3. Cek panduan akses digital Khastara / alih aksara Sastra.org / perbedaan 3 institusi
+    if (preg_match('/(cara membaca naskah digital|baca naskah digital|cara buka khastara|akses digital di khastara|cara akses khastara|cara mencari di khastara|alih aksara jawa ke latin|cara baca di sastra|bedanya khastara|perbedaan khastara|apa itu khastara|apa itu sastra\.org|3 institusi|tiga institusi|3 sumber|tiga sumber)/iu', $q)) {
+        $isSastra = (bool) preg_match('/(sastra\.org|alih aksara|transliterasi|latin)/iu', $q) && !preg_match('/khastara/iu', $q);
+        $customLead = null;
+        if (preg_match('/(bedanya|perbedaan|3 institusi|tiga institusi|3 sumber|tiga sumber)/iu', $q)) {
+            $customLead = "Naskara menghubungkan tiga institusi rujukan naskah kuno Nusantara dengan peran yang saling melengkapi:\n1. Khastara Perpusnas RI (khastara.perpusnas.go.id): Menyediakan pindaian digital (Flipbook/PDF) resolusi tinggi dari lembaran naskah asli koleksi nasional.\n2. Museum Sonobudoyo Yogyakarta: Menyimpan naskah fisik asli dan mikrofilm keraton Jawa untuk layanan baca di tempat di Unit II Ndalem Condrokiranan.\n3. Sastra.org (Yayasan Sastra Lestari): Menyediakan teks alih aksara (transliterasi) dari huruf Jawa/Pegon ke huruf Latin yang bisa dibaca dan dicari per pupuh/bait.";
+        }
         return [
             'type' => 'guide',
             'guideKind' => $isSastra ? 'sastra' : 'khastara',
+            'customLead' => $customLead,
         ];
     }
 
-    // 5. Skor kecocokan terhadap 20 naskah & kode panggil 3 institusi di database (4A)
-    $stopWords = ['apa', 'isi', 'dan', 'yang', 'bisa', 'dari', 'untuk', 'dalam', 'pada', 'mana', 'dimana', 'siapa', 'kapan', 'gimana', 'bagaimana', 'tolong', 'carikan', 'tampilkan', 'naskah', 'tentang', 'koleksi', 'bisakah', 'saya', 'aku', 'kamu', 'membaca', 'membacanya', 'secara', 'online', 'daring', 'cara', 'di', 'ke', 'ini', 'itu', 'tersebut', 'digital', 'khastara', 'perpusnas', 'sonobudoyo', 'sastra', 'museum', 'perpustakaan', 'jawa', 'kuno', 'nusantara'];
-    $tokens = array_filter(explode(' ', $q), static fn ($w) => mb_strlen($w, 'UTF-8') >= 3 && !in_array($w, $stopWords, true));
+    // 4. Skor kecocokan terhadap 20 naskah & kode panggil 3 institusi di database (4A)
+    $stopWords = ['apa', 'isi', 'dan', 'yang', 'bisa', 'dari', 'untuk', 'dalam', 'pada', 'mana', 'dimana', 'siapa', 'kapan', 'gimana', 'bagaimana', 'tolong', 'carikan', 'tampilkan', 'naskah', 'tentang', 'koleksi', 'bisakah', 'saya', 'aku', 'kamu', 'membaca', 'membacanya', 'secara', 'online', 'daring', 'cara', 'di', 'ke', 'ini', 'itu', 'tersebut', 'digital', 'khastara', 'perpusnas', 'sonobudoyo', 'sastra', 'museum', 'perpustakaan', 'jawa', 'kuno', 'nusantara', 'cari', 'mencari', 'bantu', 'bantuin', 'tanya', 'bertanya', 'mau', 'ingin', 'butuh', 'perlu', 'lihat', 'baca', 'tahu', 'kasih', 'beri', 'rekomendasi', 'saran', 'mulai', 'bingung', 'bagus', 'menarik', 'terkenal', 'populer', 'ada', 'tidak', 'boleh', 'apakah', 'kalau', 'jika', 'bila', 'dengan', 'atau', 'sama', 'oleh', 'karya', 'pengarang', 'penulis', 'pujangga', 'buku', 'kitab', 'teks', 'manuskrip'];
+    $tokens = array_values(array_filter(explode(' ', $q), static fn ($w) => mb_strlen($w, 'UTF-8') >= 3 && !in_array($w, $stopWords, true)));
 
     $best = null;
     $bestScore = 0;
@@ -312,26 +355,47 @@ function classifyQueryAgainstDatabase(string $rawText, array $corpus, ?string $a
         $titleLow = normalizeTyposPhp($m['title']);
         $aliasLow = normalizeTyposPhp((string) ($m['alias'] ?? ''));
         $authorLow = normalizeTyposPhp((string) ($m['author'] ?? ''));
+        $titleWords = preg_split('/\s+/u', trim((string) preg_replace('/[()\/-]/u', ' ', $titleLow))) ?: [];
+        $aliasWords = preg_split('/\s+/u', trim((string) preg_replace('/[()\/-]/u', ' ', $aliasLow))) ?: [];
+        $authorWords = preg_split('/\s+/u', trim((string) preg_replace('/[().,\/-]/u', ' ', $authorLow))) ?: [];
 
         if (str_contains($q, $titleLow)) {
-            $score += 20;
+            $score += 25;
         }
         foreach ($m['keywords'] as $kw) {
             $kwLow = normalizeTyposPhp($kw);
             if ($kwLow !== '' && mb_strlen($kwLow, 'UTF-8') >= 4 && !in_array($kwLow, $stopWords, true) && str_contains($q, $kwLow)) {
-                $score += 8;
+                $score += 10;
             }
         }
         foreach ($m['sources'] as $src) {
             $codeLow = mb_strtolower($src['code'], 'UTF-8');
             if ($codeLow !== '' && str_contains($q, $codeLow)) {
-                $score += 12;
+                $score += 15;
             }
         }
         foreach ($tokens as $tk) {
-            if (str_contains($titleLow, $tk)) $score += 7;
-            if (str_contains($aliasLow, $tk)) $score += 5;
-            if (str_contains($authorLow, $tk)) $score += 5;
+            if (in_array($tk, ['serat', 'babad', 'kakawin', 'suluk', 'hikayat'], true)) {
+                continue;
+            }
+            foreach ($titleWords as $w) {
+                if ($w === $tk || (mb_strlen($tk, 'UTF-8') >= 5 && str_starts_with($w, $tk))) {
+                    $score += 10;
+                    break;
+                }
+            }
+            foreach ($aliasWords as $w) {
+                if ($w === $tk || (mb_strlen($tk, 'UTF-8') >= 5 && str_starts_with($w, $tk))) {
+                    $score += 7;
+                    break;
+                }
+            }
+            foreach ($authorWords as $w) {
+                if ($w === $tk || (mb_strlen($tk, 'UTF-8') >= 5 && str_starts_with($w, $tk))) {
+                    $score += 8;
+                    break;
+                }
+            }
         }
         if ($score > $bestScore) {
             $bestScore = $score;
@@ -339,9 +403,9 @@ function classifyQueryAgainstDatabase(string $rawText, array $corpus, ?string $a
         }
     }
 
-    // 6. Cek apakah ini pertanyaan lanjutan (follow-up) tentang naskah yang sedang dibahas (`activeManuscriptId`)
+    // 5. Cek apakah ini pertanyaan lanjutan (follow-up) tentang naskah yang sedang dibahas (`activeManuscriptId`)
     if ($activeManuscriptId && $bestScore < 10
-        && preg_match('/(membacanya|bacanya|naskahnya|isinya|pengarangnya|penulisnya|kodenya|aksaranya|bahasanya|jilidnya|pupuhnya|aslinya|fisiknya|itu|tersebut|di atas|tadi|online|daring|dimana|di mana|siapa|kapan|tahun berapa|berapa jilid|boleh dipinjam|bisa dibaca)/iu', $q)) {
+        && preg_match('/(membacanya|bacanya|naskahnya|isinya|pengarangnya|penulisnya|kodenya|aksaranya|bahasanya|jilidnya|pupuhnya|aslinya|fisiknya|itu|tersebut|di atas|tadi|online|daring|dimana|di mana|siapa|kapan|tahun berapa|berapa jilid|boleh dipinjam|bisa dibaca|dipinjam|difoto)/iu', $q)) {
         foreach ($corpus['manuscripts'] as $m) {
             if ($m['id'] === $activeManuscriptId) {
                 return [
@@ -353,8 +417,8 @@ function classifyQueryAgainstDatabase(string $rawText, array $corpus, ?string $a
         }
     }
 
-    // 7. Cek kueri Jadwal & Syarat Ruang Baca (4B)
-    if ($bestScore < 8 && preg_match('/(jadwal|jam buka|buka jam|kapan.*buka|ruang baca|syarat|ketentuan|aturan baca|lokasi museum|alamat museum|bandingkan dengan perpusnas|lantai 9|minta salinan|prosedur kunjungan|jam layanan|boleh dipinjam|pinjam pulang|difoto)/iu', $q)) {
+    // 6. Cek kueri Jadwal & Syarat Ruang Baca (4B)
+    if ($bestScore < 10 && preg_match('/(jadwal|jam buka|buka jam|kapan.*buka|ruang baca|syarat|ketentuan|aturan baca|lokasi museum|alamat museum|bandingkan dengan perpusnas|lantai 9|minta salinan|prosedur kunjungan|jam layanan|boleh dipinjam|pinjam pulang|difoto)/iu', $q)) {
         $wantsPerpus = (bool) preg_match('/(perpusnas|lantai 9|merdeka selatan|bandingkan|jakarta)/iu', $q);
         return [
             'type' => 'schedule',
@@ -362,7 +426,7 @@ function classifyQueryAgainstDatabase(string $rawText, array $corpus, ?string $a
         ];
     }
 
-    // 8. Cek permintaan khusus ringkasan per jilid Serat Centhini
+    // 7. Cek permintaan khusus ringkasan per jilid Serat Centhini
     if (preg_match('/ringkasan per jilid/iu', $q)) {
         foreach ($corpus['manuscripts'] as $m) {
             if ($m['id'] === 'serat-centhini') {
@@ -375,7 +439,7 @@ function classifyQueryAgainstDatabase(string $rawText, array $corpus, ?string $a
         }
     }
 
-    if ($best !== null && $bestScore > 0) {
+    if ($best !== null && $bestScore >= 7) {
         return [
             'type' => 'info',
             'manuscriptId' => $best['id'],
@@ -383,23 +447,38 @@ function classifyQueryAgainstDatabase(string $rawText, array $corpus, ?string $a
         ];
     }
 
-    if (preg_match('/(pegon|arab pegon)/iu', $q)) {
+    if (preg_match('/(pegon|arab pegon|kisah nabi|sejarah nabi)/iu', $q)) {
         return ['type' => 'info', 'manuscriptId' => 'serat-ambiya'];
     }
-    if (preg_match('/(lontar|jawa kuno|majapahit|kakawin)/iu', $q)) {
+    if (preg_match('/(lontar|jawa kuno|majapahit|kakawin|hayam wuruk)/iu', $q)) {
         return ['type' => 'info', 'manuscriptId' => 'kakawin-nagarakretagama'];
     }
     if (preg_match('/(pengobatan|obat|jamu|kuliner|makanan|ensiklopedi)/iu', $q)) {
         return ['type' => 'info', 'manuscriptId' => 'serat-centhini'];
     }
-    if (preg_match('/(moral|etika|piwulang|ajaran|nasihat)/iu', $q)) {
+    if (preg_match('/(moral|etika|piwulang|ajaran|nasihat|kepemimpinan|pendidikan anak)/iu', $q)) {
         return ['type' => 'info', 'manuscriptId' => 'serat-wulangreh'];
     }
     if (preg_match('/(sejarah|babad|silsilah|raja|mataram)/iu', $q)) {
         return ['type' => 'info', 'manuscriptId' => 'babad-tanah-jawi'];
     }
-    if (preg_match('/(tasawuf|mistik|suluk|spiritual)/iu', $q)) {
+    if (preg_match('/(tasawuf|mistik|suluk|spiritual|sangkan paraning)/iu', $q)) {
         return ['type' => 'info', 'manuscriptId' => 'serat-dewaruci'];
+    }
+    if (preg_match('/(ramalan|zaman edan|jangka|kalatidha|jayabaya)/iu', $q)) {
+        return ['type' => 'info', 'manuscriptId' => 'serat-kalatidha'];
+    }
+    if (preg_match('/(perempuan|wanita|istri|rumah tangga)/iu', $q)) {
+        return ['type' => 'info', 'manuscriptId' => 'serat-candrarini'];
+    }
+    if (preg_match('/(perang jawa|pangeran diponegoro|autobiografi)/iu', $q)) {
+        return ['type' => 'info', 'manuscriptId' => 'babad-diponegoro'];
+    }
+
+    if (preg_match('/^(halo|hai|hi|hello|sugeng|sugeng rawuh|selamat pagi|selamat siang|selamat sore|selamat malam|assalamualaikum|permisi|tes|test|ping|terima kasih|makasih|matur nuwun|thanks|thank you|oke|ok|siap|mantap)$/iu', $q)
+        || preg_match('/(bisa bantu|tolong bantu|bantu saya|bantuin|mencari naskah|cari naskah|carikan naskah|mau cari|ingin mencari|butuh naskah|referensi naskah|rekomendasi naskah|saran naskah|apa yang bisa kamu bantu|bisa bantu apa|kamu bisa apa|apa fungsi|siapa kamu|apa itu naskara|cara pakai|cara menggunakan|bantuan|help|what can you do|how can you help|mulai dari mana|boleh tanya|mau tanya)/iu', $q)
+        || count($tokens) === 0) {
+        return buildTailoredHelpAnswerPhp($rawText, $lang);
     }
 
     return ['type' => 'out', 'rejectedQuery' => $rawText];

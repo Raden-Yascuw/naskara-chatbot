@@ -4690,25 +4690,23 @@ function renderOutCollectionCard(msg) {
   `;
 }
 
-function renderHelpCard() {
+function renderHelpCard(msg = {}) {
   const isEn = state.lang === "en";
+  const headingText = msg.customTitle || (isEn ? "How Naskara Can Help You" : "Layanan Asisten Referensi Naskara");
+  const leadText = msg.customLead || (isEn
+    ? "Sugeng rawuh! I am Naskara, a reference assistant connected to the verified manuscript databases of Khastara (Perpusnas RI), Museum Sonobudoyo Yogyakarta, and Sastra.org. Here are the things I can help you with:"
+    : "Sugeng rawuh! Saya Naskara, asisten referensi naskah kuno Nusantara yang terhubung ke basis data Khastara (Perpusnas RI), Museum Sonobudoyo Yogyakarta, dan Sastra.org. Berikut 4 hal utama yang bisa saya bantu:");
   return `
     <div class="msg-bot-block">
       <div class="bot-header-line">
         ${BOT_AVATAR_SVG}
         <span class="bot-name">Naskara</span>
-        <span class="bot-type-chip info">📖 ${isEn ? "Reference Assistant" : "Panduan Layanan"}</span>
+        <span class="bot-type-chip info">📖 ${isEn ? "Reference Assistant" : "Asisten Referensi AI"}</span>
       </div>
 
       <div class="bot-card">
-        <h2 class="manuscript-heading">
-          ${isEn ? "How Naskara Can Help You" : "Layanan Asisten Referensi Naskara"}
-        </h2>
-        <p class="manuscript-summary">
-          ${isEn
-            ? "Sugeng rawuh! I am Naskara, a reference assistant connected to the verified manuscript databases of Khastara (Perpusnas RI), Museum Sonobudoyo Yogyakarta, and Sastra.org. Here are the things I can help you with:"
-            : "Sugeng rawuh! Saya Naskara, asisten referensi naskah kuno Nusantara yang terhubung ke basis data Khastara (Perpusnas RI), Museum Sonobudoyo Yogyakarta, dan Sastra.org. Berikut 4 hal utama yang bisa saya bantu:"}
-        </p>
+        <h2 class="manuscript-heading">${escapeHtml(headingText)}</h2>
+        <p class="manuscript-summary" style="white-space:pre-line;">${escapeHtml(leadText)}</p>
 
         <div class="schedule-two-col" style="margin-bottom:14px;">
           <div class="schedule-subbox">
@@ -4994,7 +4992,7 @@ function renderMainView(scrollToBottom = true) {
           </div>
         </div>`;
     } else if (msg.type === "help") {
-      html += renderHelpCard();
+      html += renderHelpCard(msg);
     } else if (msg.type === "catalog") {
       html += renderCatalogCard();
     } else if (msg.type === "guide") {
@@ -5020,6 +5018,11 @@ function renderMainView(scrollToBottom = true) {
 function normalizeTyposLocal(text) {
   return String(text || "")
     .toLowerCase()
+    .replace(/\bmenccari\b/g, "mencari")
+    .replace(/\bmencarii\b/g, "mencari")
+    .replace(/\bnyari\b/g, "mencari")
+    .replace(/\bbantuu+\b/g, "bantu")
+    .replace(/\bnaskahh+\b/g, "naskah")
     .replace(/\bbabat\b/g, "babad")
     .replace(/\bcentini\b/g, "centhini")
     .replace(/\bcantini\b/g, "centhini")
@@ -5035,6 +5038,11 @@ function normalizeTyposLocal(text) {
     .replace(/\bnagarakertagama\b/g, "nagarakretagama")
     .replace(/\bdiponogoro\b/g, "diponegoro")
     .replace(/\bdipanagara\b/g, "diponegoro")
+    .replace(/\branggawarsito\b/g, "ranggawarsita")
+    .replace(/\bronggowarsito\b/g, "ranggawarsita")
+    .replace(/\bronggowarsita\b/g, "ranggawarsita")
+    .replace(/\bpakubuwono\b/g, "pakubuwana")
+    .replace(/\bmangkunegoro\b/g, "mangkunegara")
     .replace(/\bkastara\b/g, "khastara")
     .replace(/\bsono\s+budoyo\b/g, "sonobudoyo");
 }
@@ -5068,14 +5076,15 @@ function classifyAndMatchQuery(rawText, activeManuscriptId = null) {
     return { type: "catalog" };
   }
 
-  if (
-    /^(halo|hai|hi|hello|sugeng|sugeng rawuh|selamat pagi|selamat siang|selamat sore|selamat malam|assalamualaikum|permisi|tes|test|ping|terima kasih|makasih|matur nuwun|thanks|thank you|oke|ok|siap|mantap)$/i.test(q) ||
-    /(apa yang bisa kamu bantu|bisa bantu apa|kamu bisa apa|apa fungsi|siapa kamu|apa itu naskara|cara pakai|cara menggunakan|bantuan|help|what can you do|how can you help)/i.test(q)
-  ) {
-    return { type: "help" };
+  if (/(cara membaca naskah digital|baca naskah digital|cara buka khastara|akses digital di khastara|cara akses khastara|cara mencari di khastara|alih aksara jawa ke latin|cara baca di sastra|bedanya khastara|perbedaan khastara|apa itu khastara|apa itu sastra\.org|3 institusi|tiga institusi|3 sumber|tiga sumber)/i.test(q)) {
+    const isSastra = /(sastra\.org|alih aksara|transliterasi|latin)/i.test(q) && !/khastara/i.test(q);
+    return {
+      type: "guide",
+      guideKind: isSastra ? "sastra" : "khastara"
+    };
   }
 
-  const stopWords = ["apa", "isi", "dan", "yang", "bisa", "dari", "untuk", "dalam", "pada", "mana", "dimana", "siapa", "kapan", "gimana", "bagaimana", "tolong", "carikan", "tampilkan", "naskah", "tentang", "koleksi", "bisakah", "saya", "aku", "kamu", "membaca", "membacanya", "secara", "online", "daring", "cara", "di", "ke", "ini", "itu", "tersebut"];
+  const stopWords = ["apa", "isi", "dan", "yang", "bisa", "dari", "untuk", "dalam", "pada", "mana", "dimana", "siapa", "kapan", "gimana", "bagaimana", "tolong", "carikan", "tampilkan", "naskah", "tentang", "koleksi", "bisakah", "saya", "aku", "kamu", "membaca", "membacanya", "secara", "online", "daring", "cara", "di", "ke", "ini", "itu", "tersebut", "digital", "khastara", "perpusnas", "sonobudoyo", "sastra", "museum", "perpustakaan", "jawa", "kuno", "nusantara", "cari", "mencari", "bantu", "bantuin", "tanya", "bertanya", "mau", "ingin", "butuh", "perlu", "lihat", "baca", "tahu", "kasih", "beri", "rekomendasi", "saran", "mulai", "bingung", "bagus", "menarik", "terkenal", "populer", "ada", "tidak", "boleh", "apakah", "kalau", "jika", "bila", "dengan", "atau", "sama", "oleh", "karya", "pengarang", "penulis", "pujangga", "buku", "kitab", "teks", "manuskrip"];
   const tokens = q.split(" ").filter(w => w.length >= 3 && !stopWords.includes(w));
 
   let best = null;
@@ -5086,19 +5095,23 @@ function classifyAndMatchQuery(rawText, activeManuscriptId = null) {
     const titleLow = normalizeTyposLocal(m.title);
     const aliasLow = normalizeTyposLocal(m.alias || "");
     const authorLow = normalizeTyposLocal(m.author || "");
+    const titleWords = titleLow.replace(/[()/-]/g, " ").split(/\s+/).filter(Boolean);
+    const aliasWords = aliasLow.replace(/[()/-]/g, " ").split(/\s+/).filter(Boolean);
+    const authorWords = authorLow.replace(/[().,/-]/g, " ").split(/\s+/).filter(Boolean);
 
-    if (q.includes(titleLow)) score += 20;
+    if (q.includes(titleLow)) score += 25;
     (m.keywords || []).forEach(kw => {
       const kwNorm = normalizeTyposLocal(kw);
-      if (kwNorm && q.includes(kwNorm)) score += 8;
+      if (kwNorm && kwNorm.length >= 4 && !stopWords.includes(kwNorm) && q.includes(kwNorm)) score += 10;
     });
     (m.sources || []).forEach(src => {
-      if (src.code && q.includes(src.code.toLowerCase())) score += 12;
+      if (src.code && q.includes(src.code.toLowerCase())) score += 15;
     });
     tokens.forEach(tk => {
-      if (titleLow.includes(tk)) score += 7;
-      if (aliasLow.includes(tk)) score += 5;
-      if (authorLow.includes(tk)) score += 5;
+      if (tk === "serat" || tk === "babad" || tk === "kakawin" || tk === "suluk" || tk === "hikayat") return;
+      if (titleWords.some(w => w === tk || (tk.length >= 5 && w.startsWith(tk)))) score += 10;
+      if (aliasWords.some(w => w === tk || (tk.length >= 5 && w.startsWith(tk)))) score += 7;
+      if (authorWords.some(w => w === tk || (tk.length >= 5 && w.startsWith(tk)))) score += 8;
     });
 
     if (score > bestScore) {
@@ -5109,7 +5122,7 @@ function classifyAndMatchQuery(rawText, activeManuscriptId = null) {
 
   if (
     activeManuscriptId &&
-    bestScore < 7 &&
+    bestScore < 10 &&
     /(membacanya|bacanya|naskahnya|isinya|pengarangnya|penulisnya|kodenya|aksaranya|bahasanya|jilidnya|pupuhnya|aslinya|fisiknya|itu|tersebut|di atas|tadi|online|daring|dimana|di mana|siapa|kapan|tahun berapa|berapa jilid|boleh dipinjam|bisa dibaca)/i.test(q)
   ) {
     const activeMs = MANUSCRIPTS.find(m => m.id === activeManuscriptId);
@@ -5122,15 +5135,7 @@ function classifyAndMatchQuery(rawText, activeManuscriptId = null) {
     }
   }
 
-  if (bestScore < 8 && /(cara membaca naskah digital|baca naskah digital|cara buka khastara|akses digital di khastara|cara akses khastara|cara mencari di khastara|alih aksara jawa ke latin|cara baca di sastra)/i.test(q)) {
-    const isSastra = /(sastra\.org|alih aksara|transliterasi|latin)/i.test(q);
-    return {
-      type: "guide",
-      guideKind: isSastra ? "sastra" : "khastara"
-    };
-  }
-
-  if (bestScore < 8 && /(jadwal|jam buka|buka jam|kapan.*buka|ruang baca|syarat|ketentuan|aturan baca|lokasi museum|alamat museum|bandingkan dengan perpusnas|lantai 9|minta salinan|prosedur kunjungan|jam layanan|boleh dipinjam|pinjam pulang|difoto)/i.test(q)) {
+  if (bestScore < 10 && /(jadwal|jam buka|buka jam|kapan.*buka|ruang baca|syarat|ketentuan|aturan baca|lokasi museum|alamat museum|bandingkan dengan perpusnas|lantai 9|minta salinan|prosedur kunjungan|jam layanan|boleh dipinjam|pinjam pulang|difoto)/i.test(q)) {
     const wantsPerpus = /(perpusnas|lantai 9|merdeka selatan|bandingkan|jakarta)/i.test(q);
     return {
       type: "schedule",
@@ -5146,7 +5151,7 @@ function classifyAndMatchQuery(rawText, activeManuscriptId = null) {
     };
   }
 
-  if (best && bestScore > 0) {
+  if (best && bestScore >= 7) {
     return {
       type: "info",
       manuscriptId: best.id,
@@ -5154,7 +5159,7 @@ function classifyAndMatchQuery(rawText, activeManuscriptId = null) {
     };
   }
 
-  if (/(pegon|arab pegon)/i.test(q)) {
+  if (/(pegon|arab pegon|kisah nabi|sejarah nabi)/i.test(q)) {
     return { type: "info", manuscriptId: "serat-ambiya" };
   }
   if (/(lontar|jawa kuno|majapahit|kakawin)/i.test(q)) {
@@ -5163,7 +5168,7 @@ function classifyAndMatchQuery(rawText, activeManuscriptId = null) {
   if (/(pengobatan|obat|jamu|kuliner|makanan|ensiklopedi)/i.test(q)) {
     return { type: "info", manuscriptId: "serat-centhini" };
   }
-  if (/(moral|etika|piwulang|ajaran|nasihat)/i.test(q)) {
+  if (/(moral|etika|piwulang|ajaran|nasihat|kepemimpinan)/i.test(q)) {
     return { type: "info", manuscriptId: "serat-wulangreh" };
   }
   if (/(sejarah|babad|silsilah|raja|mataram)/i.test(q)) {
@@ -5171,6 +5176,22 @@ function classifyAndMatchQuery(rawText, activeManuscriptId = null) {
   }
   if (/(tasawuf|mistik|suluk|spiritual)/i.test(q)) {
     return { type: "info", manuscriptId: "serat-dewaruci" };
+  }
+
+  if (
+    /^(halo|hai|hi|hello|sugeng|sugeng rawuh|selamat pagi|selamat siang|selamat sore|selamat malam|assalamualaikum|permisi|tes|test|ping|terima kasih|makasih|matur nuwun|thanks|thank you|oke|ok|siap|mantap)$/i.test(q) ||
+    /(bisa bantu|tolong bantu|bantu saya|bantuin|mencari naskah|cari naskah|carikan naskah|mau cari|ingin mencari|butuh naskah|referensi naskah|rekomendasi naskah|saran naskah|apa yang bisa kamu bantu|bisa bantu apa|kamu bisa apa|apa fungsi|siapa kamu|apa itu naskara|cara pakai|cara menggunakan|bantuan|help|what can you do|how can you help|mulai dari mana|boleh tanya|mau tanya)/i.test(q) ||
+    tokens.length === 0
+  ) {
+    return {
+      type: "help",
+      customTitle: /(cari|mencari|carikan|referensi|rekomendasi|saran|mulai|bingung)/i.test(q)
+        ? "Tentu! Mari Kita Telusuri Naskah Kuno Nusantara"
+        : undefined,
+      customLead: /(cari|mencari|carikan|referensi|rekomendasi|saran|mulai|bingung)/i.test(q)
+        ? "Tentu, dengan senang hati! Saya siap membantu Anda mencari dan menelusuri 20 naskah kuno Nusantara terkurasi dari database Khastara (Perpusnas RI), Museum Sonobudoyo Yogyakarta, dan Sastra.org.\n\nUntuk memulai, Anda bisa langsung menyebutkan:\n1. Judul atau tokoh naskah (misalnya Babad Diponegoro, Serat Centhini, atau Serat Wulangreh),\n2. Topik atau tema yang dicari (misalnya sejarah & babad, ajaran moral/kepemimpinan, tasawuf, ramalan, atau pengobatan tradisional),\n3. Nama pujangga atau kode panggil naskah (misalnya R.Ng. Ranggawarsita, Pakubuwana IV, atau kode NK 0127)."
+        : undefined
+    };
   }
 
   return { type: "out", rejectedQuery: rawText };
